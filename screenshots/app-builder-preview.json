@@ -1,0 +1,39 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Holy Tree",
+      "hasCanvas": true,
+      "bodyTextLen": 342,
+      "bodyTextHash": "46dd50efceaf81c3daf3461db319272298b2a368261ce4b7f8850ba49d4502fa",
+      "bodyTextPrefix": "MASAWI · UNDER THE TREE Holy Tree 7—9—3 · 3—9—7 Turn 1 Mvura Wat",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Holy Tree",
+      "hasCanvas": true,
+      "bodyTextLen": 342,
+      "bodyTextHash": "46dd50efceaf81c3daf3461db319272298b2a368261ce4b7f8850ba49d4502fa",
+      "bodyTextPrefix": "MASAWI · UNDER THE TREE Holy Tree 7—9—3 · 3—9—7 Turn 1 Mvura Wat",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [
+    "BRAND WARNING: this looks like a game/canvas app but /workspace/public/og.jpg is missing. Games and visually rich apps must ship a custom 1200x630 share card built from the app's own art — the default og.grok.me placeholder card is not acceptable for them. You are not done: open /workspace/.grok/skills/og/SKILL.md and finish the brand-asset pass.",
+    "BRAND WARNING: this looks like a game/canvas app but src/lib/og/site.json is missing \"type\": \"x:game\". X uses og:type=x:game to present the unfurl as a game card — set it in /workspace/src/lib/og/site.json per /workspace/.grok/skills/og/SKILL.md. Do not invent x:type or overload twitter:card as the game signal."
+  ],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}

@@ -1,0 +1,209 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@400;500;600&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #07140c;
+  --color-surface: #102418;
+  --color-fg: #e9f7dc;
+  --color-muted: #9bb89a;
+  --color-ring: #3d9a62;
+  --font-display: "Cormorant Garamond", Palatino, "Palatino Linotype", serif;
+  --font-sans: Outfit, "Avenir Next", ui-sans-serif, system-ui, sans-serif;
+  --radius: 1.25rem;
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+    background: var(--color-bg);
+    color: var(--color-fg);
+  }
+
+  body {
+    margin: 0;
+    overflow: hidden;
+    font-family: var(--font-sans);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+.sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 18% 0%, color-mix(in oklab, var(--color-fg) 18%, transparent), transparent 42%),
+    radial-gradient(ellipse at 78% 6%, color-mix(in oklab, var(--color-ring) 22%, transparent), transparent 36%),
+    radial-gradient(circle at 12% 14%, color-mix(in oklab, var(--color-fg) 70%, transparent) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 28% 8%, color-mix(in oklab, var(--color-fg) 55%, transparent) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 46% 16%, color-mix(in oklab, var(--color-fg) 60%, transparent) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 67% 9%, color-mix(in oklab, var(--color-fg) 50%, transparent) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 84% 18%, color-mix(in oklab, var(--color-fg) 65%, transparent) 0 1px, transparent 1.5px);
+}
+
+.grove {
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(
+      ellipse at 50% 40%,
+      color-mix(in oklab, var(--color-bg) 12%, transparent),
+      color-mix(in oklab, var(--color-bg) 78%, transparent) 58%,
+      var(--color-bg)
+    ),
+    url("/images/tree.jpg");
+  background-position: center, center;
+  background-size: cover, cover;
+}
+
+.stage {
+  position: relative;
+  width: min(100%, 58dvh);
+  aspect-ratio: 1;
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+}
+
+.ring-line {
+  position: absolute;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in oklab, var(--color-ring) 75%, white);
+  box-shadow: 0 0 22px color-mix(in oklab, var(--color-ring) 55%, transparent);
+}
+
+.ring-line-a { inset: 26%; }
+.ring-line-b { inset: 14%; opacity: 0.85; }
+.ring-line-c { inset: 2%; opacity: 0.7; }
+
+.node {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  width: 0;
+  height: var(--reach);
+  transform-origin: center bottom;
+  transform: rotate(calc(var(--i) * var(--step) + var(--offset, 0deg)));
+}
+
+.chip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.6rem 0.28rem 0.4rem;
+  border-radius: 9999px;
+  background: color-mix(in oklab, var(--color-surface) 84%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-ring) 55%, transparent);
+  color: var(--color-fg);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  backdrop-filter: blur(8px);
+  transform: translate(-50%, -50%) rotate(calc((var(--i) * var(--step) + var(--offset, 0deg)) * -1));
+}
+
+.core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: 28%;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: color-mix(in oklab, var(--color-bg) 62%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-ring) 70%, transparent);
+  box-shadow: 0 0 40px color-mix(in oklab, var(--color-ring) 28%, transparent);
+  backdrop-filter: blur(6px);
+}
+
+.panel {
+  background: color-mix(in oklab, var(--color-surface) 88%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-ring) 45%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+.line-in {
+  animation: line-in 420ms ease-out;
+}
+
+@keyframes line-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .spin-a { animation: spin 64s linear infinite; }
+  .spin-b { animation: spin 88s linear infinite reverse; }
+  .spin-c { animation: spin 112s linear infinite; }
+  .spin-a .chip { animation: upright 64s linear infinite; }
+  .spin-b .chip { animation: upright-back 88s linear infinite; }
+  .spin-c .chip { animation: upright 112s linear infinite; }
+  .dash { animation: dash 28s linear infinite; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes upright {
+  from { transform: translate(-50%, -50%) rotate(calc((var(--i) * var(--step) + var(--offset, 0deg)) * -1)); }
+  to { transform: translate(-50%, -50%) rotate(calc((var(--i) * var(--step) + var(--offset, 0deg)) * -1 - 360deg)); }
+}
+
+@keyframes upright-back {
+  from { transform: translate(-50%, -50%) rotate(calc((var(--i) * var(--step) + var(--offset, 0deg)) * -1)); }
+  to { transform: translate(-50%, -50%) rotate(calc((var(--i) * var(--step) + var(--offset, 0deg)) * -1 + 360deg)); }
+}
+
+@keyframes dash {
+  to { stroke-dashoffset: -400; }
+}
+
+.matrix {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.drop {
+  position: absolute;
+  top: -12%;
+  color: color-mix(in oklab, var(--color-ring) 70%, transparent);
+  font-family: ui-monospace, monospace;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  writing-mode: vertical-rl;
+  animation: fall var(--dur) linear infinite;
+  animation-delay: var(--delay);
+}
+
+@keyframes fall {
+  from { transform: translateY(-8vh); }
+  to { transform: translateY(108vh); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line-in,
+  .drop { animation: none; }
+  .drop { top: var(--rest, 20%); }
+}

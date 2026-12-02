@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Holy Tree</title>
+  <style>
+    :root {
+      --bg: #07140c;
+      --surface: #102418;
+      --fg: #e9f7dc;
+      --muted: #9bb89a;
+      --ring: #3d9a62;
+      --display: "Palatino Linotype", Palatino, Georgia, serif;
+      --sans: "Avenir Next", "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font-family: var(--sans); }
+    body { overflow: hidden; }
+    button, a.btn { cursor: pointer; }
+    .app { position: relative; display: flex; flex-direction: column; height: 100dvh; }
+    canvas.matrix { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+    header, .stage-wrap, .panel { position: relative; z-index: 1; }
+    header { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 1.1rem 0; }
+    h1 { margin: 0; font-family: var(--display); font-weight: 500; font-size: 2rem; line-height: 1; }
+    .kicker, .mark, .quiet { color: var(--muted); font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; }
+    .turn { color: var(--fg); letter-spacing: 0; text-transform: none; display: block; margin-top: 0.2rem; }
+    .stage-wrap { flex: 1; min-height: 0; display: grid; place-items: center; }
+    .stage { width: min(100%, 56dvh); aspect-ratio: 1; position: relative; container-type: size; }
+    .ring { position: absolute; inset: 0; }
+    .node { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: rotate(calc(var(--i) * var(--step))) translateY(calc(var(--r) * -1cqw)); }
+    .chip {
+      position: absolute; left: 0; top: 0; white-space: nowrap;
+      padding: 0.28rem 0.6rem; border-radius: 999px;
+      background: color-mix(in srgb, var(--surface) 86%, transparent);
+      border: 1px solid color-mix(in srgb, var(--ring) 55%, transparent);
+      font-size: 0.72rem; letter-spacing: 0.03em;
+      transform: translate(-50%, -50%) rotate(calc(var(--i) * var(--step) * -1));
+    }
+    .chip span { color: var(--muted); }
+    .core {
+      position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+      width: 34%; aspect-ratio: 1; border-radius: 999px;
+      display: grid; place-items: center; text-align: center;
+      background: color-mix(in srgb, var(--bg) 55%, transparent);
+      border: 1px solid color-mix(in srgb, var(--ring) 70%, transparent);
+    }
+    .core strong { font-family: var(--display); font-size: 1.6rem; font-weight: 500; display: block; }
+    .core em { font-family: var(--display); font-style: normal; color: var(--ring); font-size: 1.2rem; }
+    .panel {
+      margin: 0 0.75rem 0.75rem; padding: 0.85rem 1rem 1rem; border-radius: 1.25rem;
+      background: color-mix(in srgb, var(--surface) 90%, transparent);
+      border: 1px solid color-mix(in srgb, var(--ring) 45%, transparent);
+    }
+    .line { margin: 0.25rem 0 0; font-family: var(--display); font-size: clamp(1.35rem, 3.4vw, 2rem); line-height: 1.25; }
+    .gloss { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.92rem; }
+    .note { margin: 0.45rem 0 0; color: var(--muted); font-size: 0.75rem; letter-spacing: 0; text-transform: none; }
+    .row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+    button, a.btn {
+      height: 44px; display: inline-flex; align-items: center; padding: 0 1rem;
+      border-radius: 999px; border: 1px solid var(--ring); background: var(--bg); color: var(--fg);
+      font: inherit; font-size: 0.9rem; text-decoration: none;
+      transition: scale 150ms ease-out;
+    }
+    button.primary { background: var(--ring); color: var(--bg); border-color: var(--ring); }
+    button:active, a.btn:active { scale: 0.96; }
+    .line-in { animation: rise 420ms ease-out; }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: no-preference) {
+      .spin-a { animation: spin 64s linear infinite; }
+      .spin-b { animation: spin 88s linear infinite reverse; }
+      .spin-c { animation: spin 112s linear infinite; }
+      .spin-a .chip { animation: upright 64s linear infinite; }
+      .spin-b .chip { animation: upright-back 88s linear infinite; }
+      .spin-c .chip { animation: upright 112s linear infinite; }
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes upright {
+      from { transform: translate(-50%, -50%) rotate(calc(var(--i) * var(--step) * -1)); }
+      to { transform: translate(-50%, -50%) rotate(calc(var(--i) * var(--step) * -1 - 360deg)); }
+    }
+    @keyframes upright-back {
+      from { transform: translate(-50%, -50%) rotate(calc(var(--i) * var(--step) * -1)); }
+      to { transform: translate(-50%, -50%) rotate(calc(var(--i) * var(--step) * -1 + 360deg)); }
+    }
+    @media (prefers-reduced-motion: reduce) { .line-in { animation: none; } }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <svg class="scene" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1c3d28" />
+          <stop offset="1" stop-color="#07140c" />
+        </linearGradient>
+        <linearGradient id="fall" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#d7efe0" stop-opacity="0.55" />
+          <stop offset="1" stop-color="#3d9a62" stop-opacity="0.05" />
+        </linearGradient>
+        <radialGradient id="shaft" cx="30%" cy="0%" r="70%">
+          <stop offset="0" stop-color="#e7c56a" stop-opacity="0.28" />
+          <stop offset="1" stop-color="#e7c56a" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <rect width="1200" height="800" fill="url(#sky)" />
+      <polygon points="0,0 430,0 250,800 0,800" fill="url(#shaft)" />
+      <g fill="url(#fall)">
+        <rect x="40" y="180" width="18" height="340" /><rect x="70" y="200" width="14" height="320" />
+        <rect x="100" y="190" width="16" height="330" /><rect x="128" y="210" width="12" height="300" />
+        <rect x="1040" y="170" width="18" height="360" /><rect x="1072" y="190" width="14" height="340" />
+        <rect x="1100" y="180" width="16" height="350" /><rect x="1130" y="205" width="12" height="310" />
+      </g>
+      <path d="M180 520 C 280 480, 360 500, 470 430 C 560 380, 600 300, 600 250" fill="none" stroke="#143022" stroke-width="70" />
+      <circle cx="600" cy="250" r="150" fill="#143022" />
+      <circle cx="500" cy="280" r="90" fill="#1c4630" />
+      <circle cx="700" cy="270" r="100" fill="#184028" />
+      <path d="M560 470 C 540 560, 500 640, 470 760" stroke="#2a1c10" stroke-width="34" fill="none" />
+      <path d="M640 470 C 670 560, 720 640, 760 760" stroke="#24180e" stroke-width="28" fill="none" />
+      <path d="M430 760 C 520 700, 680 700, 820 770" stroke="#6d8a55" stroke-width="8" fill="none" />
+      <ellipse cx="600" cy="690" rx="220" ry="36" fill="none" stroke="#3d9a62" stroke-width="3" opacity="0.8" />
+      <ellipse cx="600" cy="690" rx="160" ry="24" fill="none" stroke="#7dffb0" stroke-width="2" opacity="0.45" />
+    </svg>
+    <canvas class="matrix" id="matrix"></canvas>
+    <header>
+      <div>
+        <div class="kicker">Masawi · under the tree</div>
+        <h1>Holy Tree</h1>
+      </div>
+      <div class="kicker" style="text-align:right">7—9—3 · 3—9—7<span class="turn" id="turn">Turn 1</span></div>
+    </header>
+    <div class="stage-wrap">
+      <div class="stage" id="stage">
+        <div class="core"><div><div class="kicker">Matrix</div><strong>7 9 3</strong><em>3 9 7</em></div></div>
+      </div>
+    </div>
+    <section class="panel">
+      <div id="card">
+        <div class="mark" id="mark"></div>
+        <p class="line" id="line"></p>
+        <p class="gloss" id="gloss"></p>
+      </div>
+      <p class="note">Spoken in faith. Remembrance under the tree — not a claim over death. Soko Mukanya lines are traditional clan praise.</p>
+      <div class="row">
+        <button class="primary" id="run" type="button">Pause</button>
+        <button id="voice" type="button">Voice off</button>
+        <button id="speed" type="button">Steady</button>
+      </div>
+    </section>
+  </div>
+  <script>
+    const LIFE = [
+      ["Mvura", "Water", "a", 18], ["Ivhu", "Earth", "a", 18], ["Moto", "Fire", "a", 18], ["Mhepo", "Air", "a", 18],
+      ["Muti", "Wood", "b", 30], ["Mbeu", "Seed", "b", 30], ["Zuva", "Sun", "b", 30], ["Mwedzi", "Moon", "b", 30],
+      ["Fema", "Breath", "c", 42], ["Ropa", "Blood", "c", 42], ["Moyo", "Heart", "c", 42], ["Mweya", "Spirit", "c", 42]
+    ];
+    function block(part, mark, lines) {
+      return lines.map((text, i) => ({ part, mark: mark + " · " + (i + 1) + "/" + lines.length, text, gloss: "", speak: text }));
+    }
+    const mukanya = [
+      ["Ewoi Soko,", "Thank you, Soko"],
+      ["Vhudzijena, Mukanya", "White-hair, the Pompous one"],
+      ["Hekanhi Mbereka", "Thank you, Bearer of Children"],
+      ["Makwiramiti, mahomu-homu", "Tree-climber, one who always barks"],
+      ["Vanopona nekuba", "Those who survive by stealing"],
+      ["Vanamushamba negore", "Those who bathe only once a year"],
+      ["Makumbo mana muswe weshanu", "Four legs, the tail being the fifth"],
+      ["Hekani Soko yangu yiyi", "Thank you very much, my dear Soko"],
+      ["Vakaera mutupo umwe nashe", "Those who share a totem with the chief"],
+      ["Vana VaPfumojena", "The descendants of Pfumojena"],
+      ["Vakabva Guruuswa", "Those who came from Guruuswa"],
+      ["Soko Mbire yaSvosve", "Soko Mbire of Svosve"],
+      ["Vanobva Hwedza", "Those who come from Hwedza"],
+      ["Vapfuri vemhangura", "The iron-smelters"],
+      ["VekuMatonjeni vanaisi vemvura", "The rain-makers of Matonjeni"],
+      ["Zvaitwa matarira vari mumabwe", "The alert one, those in the rocks"],
+      ["Mhanimani tonodya, svosve tichobovera", "We eat centipedes and ants"],
+      ["Maita zvenyu rudzi rukuru", "Thank you, great lineage"],
+      ["Matangakugara", "The original inhabitants"],
+      ["Vakawana ushe neuchenjeri", "Chieftainship won by shrewdness"],
+      ["Vakufamba hujeukidza kwandabva", "The one who looks back when moving"],
+      ["Pagerwe rinongova jemedzanwa", "Wherever they settle, quarrel follows"],
+      ["Kugara hukwenya-kwenya", "When seated, always scratching"],
+      ["Vari mawere maramba kurimba", "Cliff-dwellers who refused to till"],
+      ["Vamazvikongonyadza kufamba hukanyaira", "The one who walks proudly"],
+      ["Zvibwezvitedza, zvinotedzera vari kure", "Slippery rocks to those from afar"],
+      ["Asi vari padyo vachitamba nazvo", "Friendly to those who are near"],
+      ["Zvaitwa mukanya rudzi rusina chiramwa", "A lineage that does not refuse a task"],
+      ["Maita vari Makoromokwa, Mugarandaguta", "Steep cliffs; rest only when full"],
+      ["Aiwa zvaonekwa Vhudzijena", "Your kindness has been seen, White-hair"]
+    ];
+    const LINES = [
+      ...block("Approach", "7", ["Mwari.","Mudzimu Unoyera.","I come by faith, not by force.","I stand on the path. I do not leave it.","Water to the left. Water to the right.","Roots beneath me. Light above me.","MWARINDIMWARI."]),
+      ...block("The bloodline", "9", ["I call the Masawi bloodline, the living and the gone.","By name, by blood, by memory, by breath.","From near ground and from far ground.","From this year and from years already closed.","Souls, I ask peace. Names, I ask keeping.","Come under this one holy tree.","Stand inside the green rings, not outside them.","Be covered by every tree that remembers the earth.","Be held, and do not be lost."]),
+      ...block("The ask", "3", ["Shelter.","Mercy.","Life kept in grace, not in fear."]),
+      ...block("Spoken back", "3", ["The tree does not forget.","The water does not refuse the root.","MWARINDIMWARI."]),
+      ...block("The shelter", "9", ["Roots lock around this circle.","Bark stands between them and harm.","Leaves turn away the storm.","Falls wash what should not cling.","The path remains open and clear.","The rings stay whole.","No name of Masawi is dropped.","The living are guarded.","The departed are kept in peace."]),
+      ...block("The seal", "7", ["I do not curse the living.","I do not bind a human enemy.","I ask only cover, mercy, and remembrance.","Under this tree the line is gathered in prayer.","What has died is honored, not used.","Faith remains. Love remains.","MWARINDIMWARI."]),
+      ...mukanya.map(([text, gloss], i) => ({ part: "Soko Mukanya", mark: "Totem · " + (i + 1) + "/" + mukanya.length, text, gloss, speak: text })),
+      ...block("Prayer", "7", ["Mwari, Mudzimu Unoyera, hear this faith.","Hold the Masawi line under the holy tree.","Let water, earth, fire, air, wood, and breath stay near.","Guard the living. Keep the departed in peace.","Let no name be lost to forgetfulness.","I ask mercy. I do not command the dead.","MWARINDIMWARI."])
+    ];
+
+    const stage = document.getElementById("stage");
+    const groups = { a: [], b: [], c: [] };
+    LIFE.forEach((item) => groups[item[2]].push(item));
+    Object.entries(groups).forEach(([id, items]) => {
+      const step = 360 / items.length;
+      const ring = document.createElement("div");
+      ring.className = "ring spin-" + id;
+      ring.style.setProperty("--step", step + "deg");
+      items.forEach((item, i) => {
+        const node = document.createElement("div");
+        node.className = "node";
+        node.style.setProperty("--i", i);
+        node.style.setProperty("--r", item[3]);
+        node.style.setProperty("--step", step + "deg");
+        const chip = document.createElement("div");
+        chip.className = "chip";
+        chip.innerHTML = item[0] + " <span>" + item[1] + "</span>";
+        node.appendChild(chip);
+        ring.appendChild(node);
+      });
+      stage.appendChild(ring);
+    });
+
+    const canvas = document.getElementById("matrix");
+    const ctx = canvas.getContext("2d");
+    const glyphs = "793MWARISOKOMUKANYAMASAWI".split("");
+    let cols = [];
+    function resize() {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      canvas.width = innerWidth * dpr;
+      canvas.height = innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cols = Array.from({ length: Math.ceil(innerWidth / 22) }, () => ({
+        y: Math.random() * innerHeight, speed: 0.35 + Math.random() * 1.1, glyph: Math.floor(Math.random() * glyphs.length)
+      }));
+    }
+    resize();
+    addEventListener("resize", resize);
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let frame = 0;
+    (function draw() {
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      ctx.fillStyle = "rgba(61,154,98,0.33)";
+      ctx.font = "13px ui-monospace, monospace";
+      cols.forEach((col, i) => {
+        ctx.fillText(glyphs[col.glyph], i * 22 + 8, col.y);
+        if (!reduce) {
+          col.y += col.speed;
+          if (frame % 8 === 0) col.glyph = (col.glyph + 1) % glyphs.length;
+          if (col.y > innerHeight + 20) col.y = -20;
+        }
+      });
+      frame++;
+      requestAnimationFrame(draw);
+    })();
+
+    let index = 0, turn = 1, running = true, voice = false, fast = false, timer = 0, token = 0;
+    const mark = document.getElementById("mark");
+    const lineEl = document.getElementById("line");
+    const glossEl = document.getElementById("gloss");
+    const card = document.getElementById("card");
+    function show() {
+      const line = LINES[index];
+      mark.textContent = line.part + " · " + line.mark;
+      lineEl.textContent = line.text;
+      glossEl.textContent = line.gloss || "";
+      card.classList.remove("line-in");
+      void card.offsetWidth;
+      card.classList.add("line-in");
+      document.getElementById("turn").textContent = "Turn " + turn;
+    }
+    function halt() {
+      token += 1;
+      clearTimeout(timer);
+      if ("speechSynthesis" in window) speechSynthesis.cancel();
+    }
+    function step() {
+      index = (index + 1) % LINES.length;
+      if (index === 0) turn += 1;
+      show();
+      arm();
+    }
+    function arm() {
+      const mine = ++token;
+      clearTimeout(timer);
+      if (!running) return;
+      if (voice && "speechSynthesis" in window) {
+        speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(LINES[index].speak);
+        u.rate = fast ? 1.12 : 0.9;
+        const done = () => { if (mine === token) step(); };
+        u.onend = done;
+        u.onerror = done;
+        speechSynthesis.speak(u);
+      } else {
+        timer = setTimeout(() => { if (mine === token) step(); }, fast ? 2600 : 4400);
+      }
+    }
+    document.getElementById("run").onclick = () => {
+      running = !running;
+      document.getElementById("run").textContent = running ? "Pause" : "Continue";
+      halt();
+      if (running) arm();
+    };
+    document.getElementById("voice").onclick = () => {
+      voice = !voice;
+      document.getElementById("voice").textContent = voice ? "Voice on" : "Voice off";
+      halt();
+      if (running) arm();
+    };
+    document.getElementById("speed").onclick = () => {
+      fast = !fast;
+      document.getElementById("speed").textContent = fast ? "Faster" : "Steady";
+    };
+    show();
+    arm();
+  </script>
+</body>
+</html>
