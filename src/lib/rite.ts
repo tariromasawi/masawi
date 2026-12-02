@@ -144,12 +144,18 @@ const mukanya: Array<[string, string]> = [
 
 export function matrixRung(depth: number): string {
   const n = Math.max(1, depth);
-  const show = Math.min(n, 9);
-  const tail = n > 9 ? "…" : "";
+  const show = Math.min(n, 12);
+  const tail = n > 12 ? "…" : "";
   const piece = (digit: string) => digit.repeat(show) + tail;
-  if (n === 1) return "7-9-3  3-9-7";
-  return `${piece("7")}-${piece("9")}-${piece("3")}  ${piece("3")}-${piece("7")}-${piece("9")}`;
+  const left = `${piece("7")}-${piece("9")}-${piece("3")}`;
+  const right =
+    n === 2
+      ? `${piece("3")}-${piece("7")}-${piece("9")}`
+      : `${piece("3")}-${piece("9")}-${piece("7")}`;
+  return `${left}  ${right}`;
 }
+
+export const RISING_PHRASE = "marangwanda achamuka chera pasi atanga atanga";
 
 export const CALL_NAMES = [
   "Masawi",
@@ -187,7 +193,19 @@ function block(part: string, mark: string, lines: string[]): RiteLine[] {
 
 const matrixLines = Array.from({ length: 8 }, (_, i) => matrixRung(i + 1));
 
+export const PRAYER_GOAL = 1200;
+
+export const LORDS_PRAYER = [
+  "Our Father, who art in heaven, hallowed be thy name.",
+  "Thy kingdom come. Thy will be done on earth, as it is in heaven.",
+  "Give us this day our daily bread.",
+  "And forgive us our trespasses, as we forgive those who trespass against us.",
+  "And lead us not into temptation, but deliver us from evil.",
+  "For thine is the kingdom, the power, and the glory, for ever and ever. Amen.",
+];
+
 export const LINES: RiteLine[] = [
+  ...block("Marangwanda", "Phrase", [RISING_PHRASE, RISING_PHRASE, RISING_PHRASE]),
   ...block("By blood", "Call", [
     "Breath one.",
     "Breath two.",

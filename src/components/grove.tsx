@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { clsx } from "clsx";
 import { Copy, Download, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { MemberField } from "@/components/field";
-import { LIFE, LINES, NAME_CALL, matrixRung, type LifeElement } from "@/lib/rite";
+import { LIFE, LINES, LORDS_PRAYER, NAME_CALL, PRAYER_GOAL, RISING_PHRASE, matrixRung, type LifeElement } from "@/lib/rite";
 
 const ORBITS: Array<{ id: LifeElement["orbit"]; reach: string; offset: string; klass: string }> = [
   { id: "a", reach: "24%", offset: "0deg", klass: "spin-a" },
@@ -29,6 +29,8 @@ export function Grove() {
   const [copied, setCopied] = useState(false);
   const [depth, setDepth] = useState(1);
   const [nameAt, setNameAt] = useState(0);
+  const [prayerCount, setPrayerCount] = useState(0);
+  const [clause, setClause] = useState(0);
   const line = LINES[index] ?? LINES[0];
 
   useEffect(() => {
@@ -38,6 +40,51 @@ export function Grove() {
 
   useEffect(() => {
     const timer = window.setInterval(() => setNameAt((value) => (value + 1) % NAME_CALL.length), 700);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    if (voice) return;
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    let alive = true;
+    const speak = () => {
+      if (!alive || window.speechSynthesis.speaking) return;
+      const utterance = new SpeechSynthesisUtterance(RISING_PHRASE);
+      utterance.rate = 0.9;
+      utterance.onend = () => {
+        if (alive) speak();
+      };
+      window.speechSynthesis.speak(utterance);
+    };
+    const start = () => speak();
+    start();
+    window.addEventListener("pointerdown", start);
+    return () => {
+      alive = false;
+      window.removeEventListener("pointerdown", start);
+      window.speechSynthesis.cancel();
+    };
+  }, [voice]);
+
+  useEffect(() => {
+    const saved = Number(window.localStorage.getItem("holy-tree-lords") || "0");
+    if (Number.isFinite(saved) && saved > 0) setPrayerCount(Math.floor(saved));
+  }, []);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setClause((current) => {
+        if (current === LORDS_PRAYER.length - 1) {
+          setPrayerCount((count) => {
+            const next = count + 1;
+            window.localStorage.setItem("holy-tree-lords", String(next));
+            return next;
+          });
+          return 0;
+        }
+        return current + 1;
+      });
+    }, 900);
     return () => window.clearInterval(timer);
   }, []);
 
@@ -116,7 +163,8 @@ export function Grove() {
         </div>
         <p className="min-w-0 flex-1 pb-1 text-right font-sans text-xs break-all text-muted">
           7—9—3 · 3—9—7
-          <span className="mt-1 block text-fg">{matrixRung(depth)}</span>
+          <span className="mt-1 block text-fg">Lock {matrixRung(depth)}</span>
+          <span className="mt-1 block text-fg">{RISING_PHRASE}</span>
           <span className="mt-1 block">Depth {depth} · 100,000 marks</span>
         </p>
       </header>
@@ -167,18 +215,29 @@ export function Grove() {
         </div>
       </div>
 
-      <section className="panel relative z-10 mx-3 mb-3 rounded-2xl px-4 py-3 sm:mx-6 sm:px-5">
-        <div key={line.id} className="line-in">
-          <p className="font-sans text-xs tracking-widest text-ring uppercase">
+      <section className="panel relative z-10 mx-3 mb-3 max-h-[46dvh] overflow-y-auto rounded-2xl px-4 py-3 sm:mx-6 sm:px-5">
+        <p className="font-sans text-xs tracking-widest text-ring uppercase">
+          The Lord’s Prayer
+          <span className="text-muted"> · {prayerCount.toLocaleString()} said</span>
+        </p>
+        <p key={clause} className="line-in mt-1 font-display text-xl leading-snug text-fg sm:text-2xl">
+          {LORDS_PRAYER[clause]}
+        </p>
+        <p className="mt-1 text-xs text-muted">
+          {prayerCount < PRAYER_GOAL
+            ? `${(PRAYER_GOAL - prayerCount).toLocaleString()} still to ${PRAYER_GOAL.toLocaleString()}. The count keeps going after that.`
+            : `${prayerCount.toLocaleString()} said, past ${PRAYER_GOAL.toLocaleString()}, and still going.`}
+          {" "}This count is prayer. It does not gather the dead at 3 a.m. or any other hour.
+        </p>
+        <div key={line.id} className="line-in mt-3">
+          <p className="font-sans text-xs tracking-widest text-muted uppercase">
             {line.part}
-            <span className="text-muted"> · {line.mark}</span>
+            <span> · {line.mark}</span>
           </p>
-          <p className="mt-1 font-display text-2xl leading-snug text-fg sm:text-3xl">{line.text}</p>
+          <p className="mt-1 font-display text-lg leading-snug text-fg">{line.text}</p>
           {line.gloss ? <p className="mt-1 text-sm text-muted">{line.gloss}</p> : null}
         </div>
-        <p className="mt-2 text-xs text-muted">
-          Turn {turn}. The field keeps moving on its own. These are words and marks under the tree, not a return of the dead.
-        </p>
+        <p className="mt-2 text-xs text-muted">Turn {turn}. The field keeps moving while this page is open.</p>
         <div className="mt-3 flex flex-wrap gap-2">
           <button
             type="button"
