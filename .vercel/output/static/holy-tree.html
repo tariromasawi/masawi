@@ -27,21 +27,24 @@
     .kicker, .mark, .quiet { color: var(--muted); font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; }
     .turn { color: var(--fg); letter-spacing: 0; text-transform: none; display: block; margin-top: 0.2rem; }
     .stage-wrap { flex: 1; min-height: 0; display: grid; place-items: center; }
-    .stage { width: min(100%, 56dvh); aspect-ratio: 1; position: relative; container-type: size; }
+    .stage { width: min(100%, 56dvh); aspect-ratio: 1; position: relative; }
     .ring { position: absolute; inset: 0; }
-    .node { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: rotate(calc(var(--i) * var(--step))) translateY(calc(var(--r) * -1cqw)); }
+    .node {
+      position: absolute; left: 50%; bottom: 50%; width: 0; height: var(--reach);
+      transform-origin: center bottom; transform: rotate(calc(var(--i) * var(--step) + var(--offset, 0deg)));
+    }
     .chip {
       position: absolute; left: 0; top: 0; white-space: nowrap;
       padding: 0.28rem 0.6rem; border-radius: 999px;
       background: color-mix(in srgb, var(--surface) 86%, transparent);
       border: 1px solid color-mix(in srgb, var(--ring) 55%, transparent);
       font-size: 0.72rem; letter-spacing: 0.03em;
-      transform: translate(-50%, -50%) rotate(calc(var(--i) * var(--step) * -1));
+      transform: translate(-50%, -50%) rotate(calc((var(--i) * var(--step) + var(--offset, 0deg)) * -1));
     }
     .chip span { color: var(--muted); }
     .core {
       position: absolute; left: 50%; top: 50%; translate: -50% -50%;
-      width: 34%; aspect-ratio: 1; border-radius: 999px;
+      width: 28%; aspect-ratio: 1; border-radius: 999px;
       display: grid; place-items: center; text-align: center;
       background: color-mix(in srgb, var(--bg) 55%, transparent);
       border: 1px solid color-mix(in srgb, var(--ring) 70%, transparent);
@@ -77,12 +80,12 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
     @keyframes upright {
-      from { transform: translate(-50%, -50%) rotate(calc(var(--i) * var(--step) * -1)); }
-      to { transform: translate(-50%, -50%) rotate(calc(var(--i) * var(--step) * -1 - 360deg)); }
+      from { transform: translate(-50%, -50%) rotate(calc((var(--i) * var(--step) + var(--offset, 0deg)) * -1)); }
+      to { transform: translate(-50%, -50%) rotate(calc((var(--i) * var(--step) + var(--offset, 0deg)) * -1 - 360deg)); }
     }
     @keyframes upright-back {
-      from { transform: translate(-50%, -50%) rotate(calc(var(--i) * var(--step) * -1)); }
-      to { transform: translate(-50%, -50%) rotate(calc(var(--i) * var(--step) * -1 + 360deg)); }
+      from { transform: translate(-50%, -50%) rotate(calc((var(--i) * var(--step) + var(--offset, 0deg)) * -1)); }
+      to { transform: translate(-50%, -50%) rotate(calc((var(--i) * var(--step) + var(--offset, 0deg)) * -1 + 360deg)); }
     }
     @media (prefers-reduced-motion: reduce) { .line-in { animation: none; } }
   </style>
@@ -151,9 +154,9 @@
   </div>
   <script>
     const LIFE = [
-      ["Mvura", "Water", "a", 18], ["Ivhu", "Earth", "a", 18], ["Moto", "Fire", "a", 18], ["Mhepo", "Air", "a", 18],
-      ["Muti", "Wood", "b", 30], ["Mbeu", "Seed", "b", 30], ["Zuva", "Sun", "b", 30], ["Mwedzi", "Moon", "b", 30],
-      ["Fema", "Breath", "c", 42], ["Ropa", "Blood", "c", 42], ["Moyo", "Heart", "c", 42], ["Mweya", "Spirit", "c", 42]
+      ["Mvura", "Water", "a", "24%"], ["Ivhu", "Earth", "a", "24%"], ["Moto", "Fire", "a", "24%"], ["Mhepo", "Air", "a", "24%"],
+      ["Muti", "Wood", "b", "36%"], ["Mbeu", "Seed", "b", "36%"], ["Zuva", "Sun", "b", "36%"], ["Mwedzi", "Moon", "b", "36%"],
+      ["Fema", "Breath", "c", "48%"], ["Ropa", "Blood", "c", "48%"], ["Moyo", "Heart", "c", "48%"], ["Mweya", "Spirit", "c", "48%"]
     ];
     function block(part, mark, lines) {
       return lines.map((text, i) => ({ part, mark: mark + " · " + (i + 1) + "/" + lines.length, text, gloss: "", speak: text }));
@@ -207,13 +210,15 @@
     Object.entries(groups).forEach(([id, items]) => {
       const step = 360 / items.length;
       const ring = document.createElement("div");
+      const offsets = { a: "0deg", b: "30deg", c: "60deg" };
       ring.className = "ring spin-" + id;
       ring.style.setProperty("--step", step + "deg");
+      ring.style.setProperty("--offset", offsets[id]);
       items.forEach((item, i) => {
         const node = document.createElement("div");
         node.className = "node";
         node.style.setProperty("--i", i);
-        node.style.setProperty("--r", item[3]);
+        node.style.setProperty("--reach", item[3]);
         node.style.setProperty("--step", step + "deg");
         const chip = document.createElement("div");
         chip.className = "chip";
