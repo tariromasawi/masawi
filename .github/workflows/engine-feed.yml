@@ -39,6 +39,7 @@ jobs:
         working-directory: source
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          FEED_TOKEN: ${{ secrets.FEED_TOKEN }}
           FEED_OWNER: ${{ github.repository_owner }}
           PREV_FEED: ${{ github.workspace }}/pages/data/feed.json
           OUT_FEED: ${{ github.workspace }}/pages/data/feed.json

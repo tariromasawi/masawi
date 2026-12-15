@@ -111,7 +111,7 @@
     const max = Math.max(1, ...engines.map((e) => e.commits7d));
     $("grid").innerHTML = engines.map((e) => `
       <button class="card s-${esc(e.status)}" type="button" data-name="${esc(e.name)}">
-        <div class="row"><span class="led"></span><span class="name">${esc(e.name)}</span></div>
+        <div class="row"><span class="led"></span><span class="name">${esc(e.name)}</span>${e.private ? '<span class="stats">private</span>' : ""}</div>
         <div class="desc">${esc(e.description || "No description")}</div>
         <div class="bar" title="commits in last 7 days"><i style="width:${Math.round((e.commits7d / max) * 100)}%"></i></div>
         <div class="stats">
@@ -239,7 +239,9 @@
       const y = i * rowH;
       ctx.fillStyle = "#9bb89a";
       ctx.textBaseline = "middle";
-      ctx.fillText(e.name.slice(0, 22), 0, y + rowH / 2);
+      let name = e.name;
+      while (name.length > 4 && ctx.measureText(name).width > labelW - 8) name = name.slice(0, -1);
+      ctx.fillText(name, 0, y + rowH / 2);
       const bw = (e.commits7d / max) * (w - labelW - 36);
       ctx.fillStyle = STATUS_COLOR[e.status] ?? "#3d9a62";
       ctx.globalAlpha = 0.8;
@@ -343,7 +345,8 @@
       ctx.fillStyle = "#9bb89a";
       ctx.textAlign = "center";
       ctx.textBaseline = "bottom";
-      ctx.fillText(`${label} · ${counts[i]}`, i * bw + bw / 2, h - 4);
+      ctx.fillText(`${label}`, i * bw + bw / 2, h - 16);
+      ctx.fillText(String(counts[i]), i * bw + bw / 2, h - 4);
     });
     ctx.textAlign = "left";
     $("capRecency").textContent = `${counts[0]} pushed in the last hour`;
