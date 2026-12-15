@@ -91,9 +91,10 @@
     void main() {
       vec2 px = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
       vec3 c = vec3(0.0);
-      c += layer(px, 0.7, 0.7, 0.35, 11.0);
-      c += layer(px, 1.0, 1.0, 0.65, 23.0);
-      c += layer(px, 1.5, 1.4, 1.0, 37.0);
+      // 7-9-3 matrix: layer speeds follow 3:7:9 and weights follow 3:7:9.
+      c += layer(px, 0.7, 0.3, 0.33, 3.0);
+      c += layer(px, 1.0, 0.7, 0.67, 7.0);
+      c += layer(px, 1.5, 0.9, 1.0, 9.0);
       // Vignette and background wash.
       vec2 uv = gl_FragCoord.xy / uRes;
       float vig = smoothstep(1.2, 0.3, length(uv - 0.5));
