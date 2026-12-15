@@ -1,0 +1,61 @@
+name: Engine feed
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - '.github/scripts/engine-feed.mjs'
+      - '.github/workflows/engine-feed.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: engine-feed
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          path: source
+
+      - name: Check out published branch
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: pages
+          fetch-depth: 1
+
+      - name: Build feed from public repositories
+        working-directory: source
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          FEED_OWNER: ${{ github.repository_owner }}
+          PREV_FEED: ${{ github.workspace }}/pages/data/feed.json
+          OUT_FEED: ${{ github.workspace }}/pages/data/feed.json
+        run: node .github/scripts/engine-feed.mjs
+
+      - name: Copy static site files
+        run: cp source/docs/*.html source/docs/*.js pages/
+
+      - name: Commit and push if changed
+        working-directory: pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to publish"
+            exit 0
+          fi
+          git commit -m "Engine feed $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push
