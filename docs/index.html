@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Masawi Repository Matrix</title>
+<meta name="description" content="Live readings from the public repositories of tariromasawi, rendered as a matrix." />
+<style>
+  :root { --bg:#07140c; --surface:#102418; --fg:#e9f7dc; --muted:#9bb89a; --ring:#3d9a62; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; min-height:100%; background:var(--bg); color:var(--fg); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  canvas#rain { position:fixed; inset:0; z-index:-1; opacity:.4; pointer-events:none; }
+  main { padding:1.25rem; max-width:1280px; margin:0 auto; }
+  h1 { font-size:1.5rem; margin:0 0 .25rem; letter-spacing:.05em; }
+  .meta { color:var(--muted); font-size:.85rem; margin-bottom:1rem; }
+  .err { color:#fca5a5; font-size:.9rem; }
+  input { width:100%; max-width:26rem; padding:.55rem .75rem; background:var(--surface); color:var(--fg); border:1px solid var(--ring); border-radius:.4rem; font:inherit; }
+  .grid { display:grid; gap:.75rem; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); margin-top:1rem; }
+  .card { text-align:left; background:rgba(7,20,12,.88); color:inherit; border:1px solid rgba(61,154,98,.55); border-radius:.6rem; padding:.75rem; font:inherit; cursor:pointer; }
+  .card:hover, .card:focus-visible { border-color:var(--fg); outline:none; }
+  .name { font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; display:block; }
+  .desc { color:var(--muted); font-size:.8rem; margin:.35rem 0 .5rem; min-height:2.4em; }
+  .stats { color:var(--muted); font-size:.75rem; display:flex; flex-wrap:wrap; gap:.6rem; }
+  .panel { position:fixed; left:0; right:0; bottom:0; max-height:55vh; overflow:auto; background:rgba(7,20,12,.97); border-top:1px solid var(--ring); padding:1rem 1.25rem; display:none; }
+  .panel.open { display:block; }
+  .panel h2 { margin:0 0 .5rem; font-size:1.05rem; }
+  .cols { display:grid; gap:1rem; grid-template-columns:1fr 1fr; }
+  @media (max-width:640px) { .cols { grid-template-columns:1fr; } }
+  .panel ul { list-style:none; padding:0; margin:0; font-size:.8rem; }
+  .panel li { padding:.2rem 0; }
+  .panel a { color:var(--fg); }
+  .close { float:right; background:none; color:var(--muted); border:0; font:inherit; cursor:pointer; }
+</style>
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<main>
+  <h1>Masawi Repository Matrix</h1>
+  <div class="meta" id="meta">Reading public repositories…</div>
+  <div class="err" id="err" role="alert"></div>
+  <input id="filter" type="search" placeholder="Filter by name or description" aria-label="Filter repositories" />
+  <div class="grid" id="grid"></div>
+</main>
+
+<section class="panel" id="panel" aria-live="polite">
+  <button class="close" id="close" type="button">Close</button>
+  <h2 id="panelTitle"></h2>
+  <div class="cols">
+    <div><strong class="meta">Recent commits</strong><ul id="commits"></ul></div>
+    <div><strong class="meta">Recent workflow runs</strong><ul id="runs"></ul></div>
+  </div>
+</section>
+
+<script>
+(() => {
+  const OWNER = "tariromasawi";
+  const API = "https://api.github.com";
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const fmt = (iso) => (iso ? new Date(iso).toLocaleString() : "—");
+
+  async function gh(path) {
+    const res = await fetch(API + path, { headers: { accept: "application/vnd.github+json" } });
+    if (!res.ok) {
+      const why = res.status === 403 || res.status === 429 ? "GitHub rate limit reached; try again later" : `GitHub returned ${res.status}`;
+      throw new Error(why);
+    }
+    return res.json();
+  }
+
+  let repos = [];
+
+  async function loadRepos() {
+    try {
+      const raw = await gh(`/users/${OWNER}/repos?per_page=100&type=owner&sort=pushed`);
+      repos = raw.filter((r) => !r.private);
+      $("meta").textContent = `${repos.length} public repositories · observed ${new Date().toLocaleString()}`;
+      render();
+    } catch (e) {
+      $("meta").textContent = "";
+      $("err").textContent = `Feed unavailable: ${e.message}`;
+    }
+  }
+
+  function render() {
+    const q = $("filter").value.trim().toLowerCase();
+    const shown = repos.filter((r) => !q || r.name.toLowerCase().includes(q) || (r.description || "").toLowerCase().includes(q));
+    $("grid").innerHTML = shown
+      .map((r) => `
+        <button class="card" type="button" data-name="${esc(r.name)}">
+          <span class="name">${esc(r.name)}${r.archived ? " (archived)" : ""}</span>
+          <div class="desc">${esc(r.description || "No description")}</div>
+          <div class="stats">
+            <span>${esc(r.language || "—")}</span><span>★ ${r.stargazers_count}</span>
+            <span>forks ${r.forks_count}</span><span>issues ${r.open_issues_count}</span>
+            <span>pushed ${fmt(r.pushed_at).split(",")[0]}</span>
+          </div>
+        </button>`)
+      .join("");
+  }
+
+  async function openDetail(name) {
+    $("panelTitle").textContent = name;
+    $("commits").innerHTML = "<li>Reading…</li>";
+    $("runs").innerHTML = "<li>Reading…</li>";
+    $("panel").classList.add("open");
+    const base = `/repos/${OWNER}/${encodeURIComponent(name)}`;
+    const [c, r] = await Promise.allSettled([gh(`${base}/commits?per_page=5`), gh(`${base}/actions/runs?per_page=5`)]);
+    $("commits").innerHTML = c.status === "fulfilled"
+      ? c.value.map((x) => `<li><a href="${esc(x.html_url)}" target="_blank" rel="noreferrer">${esc(x.sha.slice(0, 7))} ${esc(x.commit.message.split("\n")[0])}</a> <span class="meta">${fmt(x.commit.author.date)}</span></li>`).join("") || "<li>No commits found</li>"
+      : `<li class="err">Unavailable: ${esc(c.reason.message)}</li>`;
+    $("runs").innerHTML = r.status === "fulfilled"
+      ? r.value.workflow_runs.map((x) => `<li><a href="${esc(x.html_url)}" target="_blank" rel="noreferrer">${esc(x.name)}</a> <span class="meta">${esc(x.conclusion || x.status)} · ${fmt(x.created_at)}</span></li>`).join("") || "<li>No workflow runs found</li>"
+      : `<li class="err">Unavailable: ${esc(r.reason.message)}</li>`;
+  }
+
+  $("filter").addEventListener("input", render);
+  $("grid").addEventListener("click", (e) => {
+    const card = e.target.closest("[data-name]");
+    if (card) openDetail(card.dataset.name);
+  });
+  $("close").addEventListener("click", () => $("panel").classList.remove("open"));
+
+  const canvas = $("rain");
+  const ctx = canvas.getContext("2d");
+  const glyphs = "0123456789ABCDEFMWARISOKO";
+  const size = 14;
+  let cols = 0, drops = [];
+  function resize() {
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+    cols = Math.ceil(canvas.width / size);
+    drops = Array.from({ length: cols }, () => Math.random() * -50);
+  }
+  resize();
+  addEventListener("resize", resize);
+  setInterval(() => {
+    ctx.fillStyle = "rgba(7,20,12,0.12)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.font = `${size}px monospace`;
+    for (let i = 0; i < cols; i++) {
+      const ch = glyphs[Math.floor(Math.random() * glyphs.length)];
+      ctx.fillStyle = "#e9f7dc";
+      ctx.fillText(ch, i * size, drops[i] * size);
+      ctx.fillStyle = "#3d9a62";
+      ctx.fillText(ch, i * size, (drops[i] - 1) * size);
+      if (drops[i] * size > canvas.height && Math.random() > 0.975) drops[i] = 0;
+      drops[i] += 1;
+    }
+  }, 50);
+
+  loadRepos();
+})();
+</script>
+</body>
+</html>
