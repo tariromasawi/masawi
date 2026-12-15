@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src https://api.github.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<meta name="referrer" content="no-referrer" />
+<title>MWARINDIMWARI · Repository Matrix</title>
+<meta name="description" content="MWARINDIMWARI: live readings from the public repositories of tariromasawi, rendered as a shader matrix." />
+<style>
+  :root { --bg:#07140c; --surface:#102418; --fg:#e9f7dc; --muted:#9bb89a; --ring:#3d9a62; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; min-height:100%; background:var(--bg); color:var(--fg); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  canvas#rain { position:fixed; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none; }
+  main { padding:1.25rem; max-width:1280px; margin:0 auto; }
+  h1 { font-size:1.6rem; margin:0 0 .25rem; letter-spacing:.18em; }
+  .tag { color:var(--muted); font-size:.8rem; letter-spacing:.08em; margin-bottom:1rem; }
+  .meta { color:var(--muted); font-size:.85rem; margin-bottom:1rem; }
+  .err { color:#fca5a5; font-size:.9rem; }
+  .controls { display:flex; flex-wrap:wrap; gap:1rem; align-items:center; }
+  input[type=search] { width:100%; max-width:26rem; padding:.55rem .75rem; background:var(--surface); color:var(--fg); border:1px solid var(--ring); border-radius:.4rem; font:inherit; }
+  .epoch { display:flex; flex-direction:column; font-size:.75rem; color:var(--muted); min-width:16rem; }
+  .epoch input { accent-color: var(--ring); }
+  .grid { display:grid; gap:.75rem; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); margin-top:1rem; }
+  .card { text-align:left; background:rgba(7,20,12,.88); color:inherit; border:1px solid rgba(61,154,98,.55); border-radius:.6rem; padding:.75rem; font:inherit; cursor:pointer; }
+  .card:hover, .card:focus-visible { border-color:var(--fg); outline:none; }
+  .name { font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; display:block; }
+  .desc { color:var(--muted); font-size:.8rem; margin:.35rem 0 .5rem; min-height:2.4em; }
+  .stats { color:var(--muted); font-size:.75rem; display:flex; flex-wrap:wrap; gap:.6rem; }
+  .panel { position:fixed; left:0; right:0; bottom:0; max-height:55vh; overflow:auto; background:rgba(7,20,12,.97); border-top:1px solid var(--ring); padding:1rem 1.25rem; display:none; }
+  .panel.open { display:block; }
+  .panel h2 { margin:0 0 .5rem; font-size:1.05rem; }
+  .cols { display:grid; gap:1rem; grid-template-columns:1fr 1fr; }
+  @media (max-width:640px) { .cols { grid-template-columns:1fr; } }
+  .panel ul { list-style:none; padding:0; margin:0; font-size:.8rem; }
+  .panel li { padding:.2rem 0; }
+  .panel a { color:var(--fg); }
+  .close { float:right; background:none; color:var(--muted); border:0; font:inherit; cursor:pointer; }
+  footer { margin-top:2rem; color:var(--muted); font-size:.75rem; }
+</style>
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<main>
+  <h1>MWARINDIMWARI</h1>
+  <div class="tag">Repository matrix · live GitHub readings · no secrets in this page</div>
+  <div class="controls">
+    <input id="filter" type="search" placeholder="Filter by name or description" aria-label="Filter repositories" />
+    <label class="epoch">
+      Epoch dial (stylised palette and glyph drift; not a forecast)
+      <input id="epoch" type="range" min="0" max="100" value="0" aria-label="Epoch dial" />
+    </label>
+  </div>
+  <div class="meta" id="meta">Reading public repositories…</div>
+  <div class="err" id="err" role="alert"></div>
+  <div class="grid" id="grid"></div>
+  <footer>© 2026 tariromasawi. All rights reserved; proprietary, no reuse or transfer without written permission. Data comes only from api.github.com.</footer>
+</main>
+
+<section class="panel" id="panel" aria-live="polite">
+  <button class="close" id="close" type="button">Close</button>
+  <h2 id="panelTitle"></h2>
+  <div class="cols">
+    <div><strong class="meta">Recent commits</strong><ul id="commits"></ul></div>
+    <div><strong class="meta">Recent workflow runs</strong><ul id="runs"></ul></div>
+  </div>
+</section>
+
+<script src="matrix.js" integrity="sha384-vuqlAot6XdZeAoaIfaTs2esy7xdb2C+xINkywbEZLjDZ2QdNy0MZ8Qepm2EMJK06" crossorigin="anonymous"></script>
+<script src="app.js" integrity="sha384-84rXZpRrPSinIhuAf8VSHrmPCyEExY78itAFhFgsJJICiScFSaMpzLc0XDgWDkwe" crossorigin="anonymous"></script>
+</body>
+</html>
