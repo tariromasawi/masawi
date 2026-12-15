@@ -85,7 +85,7 @@
     const f = state.feed;
     if (!f) return [];
     const q = $("filter").value.trim().toLowerCase();
-    const rank = { fail: 0, running: 1, ok: 2, unknown: 3, idle: 4, archived: 5 };
+    const rank = { fail: 0, unreadable: 1, running: 2, ok: 3, unknown: 4, idle: 5, archived: 6 };
     const sort = $("sort").value;
     return f.engines
       .filter((e) => !q || e.name.toLowerCase().includes(q) || (e.description || "").toLowerCase().includes(q))
@@ -119,7 +119,7 @@
           <span>issues ${esc(e.openIssues)}</span><span>commits 7d ${esc(e.commits7d)}${e.commits7dCapped ? "+" : ""}</span>
           <span>pushed <time data-ago="${esc(e.pushedAt)}">${esc(ago(e.pushedAt))}</time></span>
         </div>
-        <div class="run">${e.latestRun ? `run: ${esc(e.latestRun.conclusion || e.latestRun.status)} · ${esc(e.latestRun.name)}` : "no workflow runs"}${e.stale ? " · stale" : ""}</div>
+        <div class="run">${e.latestRun ? `run: ${esc(e.latestRun.conclusion || e.latestRun.status)} · ${esc(e.latestRun.name)}` : "no workflow runs"}</div>
       </button>`).join("");
   }
 
@@ -139,6 +139,7 @@
       if (iso) el.textContent = ago(iso);
     });
     renderMeta();
+    drawViz(now.getTime());
 
     const engines = visibleEngines();
     if (engines.length) {
@@ -183,6 +184,211 @@
       ? events.map((x) => `<li><span class="k-${esc(x.kind)}">${esc(x.kind)}</span> ${esc(x.msg)} <span>${esc(ago(x.at))}</span></li>`).join("")
       : "<li>No recent events for this engine</li>";
     $("panel").classList.add("open");
+  }
+
+  const STATUS_COLOR = { ok: "#4ade80", fail: "#f87171", running: "#38bdf8", unknown: "#eab308", idle: "#525252", archived: "#71717a" };
+  const KIND_COLOR = { PUSH: "#4ade80", STATUS: "#38bdf8", RELEASE: "#fde68a", NEW: "#9bb89a" };
+  const hue = (i) => `hsl(${100 + ((i * 47) % 110)} 70% 60%)`;
+
+  function surface(id) {
+    const c = $(id);
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const w = c.clientWidth;
+    const h = c.clientHeight;
+    if (c.width !== Math.floor(w * dpr) || c.height !== Math.floor(h * dpr)) {
+      c.width = Math.floor(w * dpr);
+      c.height = Math.floor(h * dpr);
+    }
+    const ctx = c.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    ctx.font = "11px ui-monospace, monospace";
+    return { ctx, w, h };
+  }
+
+  function drawHeat(engines, now) {
+    const { ctx, w, h } = surface("vHeat");
+    if (!engines.length) return;
+    const cols = Math.max(1, Math.ceil(Math.sqrt((engines.length * w) / h)));
+    const rows = Math.ceil(engines.length / cols);
+    const cw = w / cols;
+    const ch = h / rows;
+    engines.forEach((e, i) => {
+      ctx.globalAlpha = e.status === "running" ? 0.55 + 0.45 * Math.abs(Math.sin(now / 250)) : 0.85;
+      ctx.fillStyle = STATUS_COLOR[e.status] ?? "#444";
+      ctx.fillRect((i % cols) * cw + 1, Math.floor(i / cols) * ch + 1, cw - 2, ch - 2);
+    });
+    // Sweep line: the heatmap is re-scanned every 4 s.
+    const sweep = ((now / 1000) % 4) / 4 * w;
+    ctx.globalAlpha = 0.4;
+    ctx.fillStyle = "#e9f7dc";
+    ctx.fillRect(sweep, 0, 2, h);
+    ctx.globalAlpha = 1;
+    const s = state.feed.summary;
+    $("capHeat").textContent = `${s.ok} ok · ${s.fail} fail · ${s.running} running · ${s.idle} idle`;
+  }
+
+  function drawCommits(engines) {
+    const { ctx, w, h } = surface("vCommits");
+    const top = [...engines].sort((a, b) => b.commits7d - a.commits7d).slice(0, 12);
+    if (!top.length) return;
+    const max = Math.max(1, ...top.map((e) => e.commits7d));
+    const rowH = h / top.length;
+    const labelW = w * 0.42;
+    top.forEach((e, i) => {
+      const y = i * rowH;
+      ctx.fillStyle = "#9bb89a";
+      ctx.textBaseline = "middle";
+      ctx.fillText(e.name.slice(0, 22), 0, y + rowH / 2);
+      const bw = (e.commits7d / max) * (w - labelW - 36);
+      ctx.fillStyle = STATUS_COLOR[e.status] ?? "#3d9a62";
+      ctx.globalAlpha = 0.8;
+      ctx.fillRect(labelW, y + rowH * 0.2, Math.max(2, bw), rowH * 0.6);
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = "#e9f7dc";
+      ctx.fillText(String(e.commits7d), labelW + bw + 4, y + rowH / 2);
+    });
+    $("capCommits").textContent = `${engines.reduce((t, e) => t + e.commits7d, 0)} commits across ${engines.length} engines`;
+  }
+
+  function drawLang(engines) {
+    const { ctx, w, h } = surface("vLang");
+    const counts = new Map();
+    for (const e of engines) counts.set(e.language || "other", (counts.get(e.language || "other") ?? 0) + 1);
+    const entries = [...counts].sort((a, b) => b[1] - a[1]);
+    const total = engines.length;
+    if (!total) return;
+    const R = Math.min(w * 0.3, h / 2 - 8);
+    const cx = R + 8;
+    const cy = h / 2;
+    let a0 = -Math.PI / 2;
+    entries.forEach(([, n], i) => {
+      const a1 = a0 + (n / total) * Math.PI * 2;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, R, a0, a1);
+      ctx.closePath();
+      ctx.fillStyle = hue(i);
+      ctx.fill();
+      a0 = a1;
+    });
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.beginPath();
+    ctx.arc(cx, cy, R * 0.55, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = "#e9f7dc";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(String(total), cx, cy);
+    ctx.textAlign = "left";
+    entries.slice(0, 7).forEach(([name, n], i) => {
+      ctx.fillStyle = hue(i);
+      ctx.fillRect(cx + R + 18, 14 + i * 20, 10, 10);
+      ctx.fillStyle = "#9bb89a";
+      ctx.textBaseline = "top";
+      ctx.fillText(`${name} ${n}`, cx + R + 34, 12 + i * 20);
+    });
+    $("capLang").textContent = `${entries.length} languages`;
+  }
+
+  function drawBubble(engines, now) {
+    const { ctx, w, h } = surface("vBubble");
+    if (!engines.length) return;
+    const maxStars = Math.max(1, ...engines.map((e) => e.stars));
+    const maxIssues = Math.max(1, ...engines.map((e) => e.openIssues));
+    const pad = 16;
+    const pos = (e) => ({
+      x: pad + (Math.log10(e.stars + 1) / Math.log10(maxStars + 2)) * (w - pad * 2),
+      y: h - pad - (e.openIssues / maxIssues) * (h - pad * 2),
+    });
+    engines.forEach((e) => {
+      const { x, y } = pos(e);
+      const r = Math.min(22, 3 + Math.sqrt(e.forks) * 2);
+      const pulse = e.status === "running" ? 1 + 0.25 * Math.sin(now / 200) : 1;
+      ctx.globalAlpha = 0.6;
+      ctx.fillStyle = STATUS_COLOR[e.status] ?? "#3d9a62";
+      ctx.beginPath();
+      ctx.arc(x, y, r * pulse, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = "#9bb89a";
+    [...engines].sort((a, b) => b.stars - a.stars).slice(0, 3).forEach((e) => {
+      const { x, y } = pos(e);
+      ctx.fillText(e.name.slice(0, 18), x + 6, y - 6);
+    });
+    $("capBubble").textContent = `x = stars (log) · y = open issues · size = forks · top star ${maxStars}`;
+  }
+
+  function drawRecency(engines) {
+    const { ctx, w, h } = surface("vRecency");
+    const H = 3600_000;
+    const buckets = [["<1h", H], ["<6h", 6 * H], ["<1d", 24 * H], ["<7d", 7 * 24 * H], ["<30d", 30 * 24 * H], ["older", Infinity]];
+    const counts = buckets.map(() => 0);
+    const nowMs = Date.now();
+    for (const e of engines) {
+      if (!e.pushedAt) continue;
+      const age = nowMs - new Date(e.pushedAt).getTime();
+      counts[buckets.findIndex(([, lim]) => age < lim)] += 1;
+    }
+    const max = Math.max(1, ...counts);
+    const bw = w / buckets.length;
+    buckets.forEach(([label], i) => {
+      const bh = (counts[i] / max) * (h - 26);
+      ctx.fillStyle = `hsl(${140 - i * 12} 70% 55%)`;
+      ctx.globalAlpha = 0.85;
+      ctx.fillRect(i * bw + 6, h - 20 - bh, bw - 12, bh);
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = "#9bb89a";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "bottom";
+      ctx.fillText(`${label} · ${counts[i]}`, i * bw + bw / 2, h - 4);
+    });
+    ctx.textAlign = "left";
+    $("capRecency").textContent = `${counts[0]} pushed in the last hour`;
+  }
+
+  function drawEvents(now) {
+    const { ctx, w, h } = surface("vEvents");
+    const HOURS = 24;
+    const slots = Array.from({ length: HOURS }, () => ({}));
+    for (const ev of state.feed.events ?? []) {
+      const age = (now - new Date(ev.at).getTime()) / 3600_000;
+      if (age < 0 || age >= HOURS) continue;
+      const slot = slots[HOURS - 1 - Math.floor(age)];
+      slot[ev.kind] = (slot[ev.kind] ?? 0) + 1;
+    }
+    const totals = slots.map((s) => Object.values(s).reduce((a, b) => a + b, 0));
+    const max = Math.max(1, ...totals);
+    const bw = w / HOURS;
+    slots.forEach((s, i) => {
+      let y = h - 16;
+      for (const kind of Object.keys(KIND_COLOR)) {
+        const n = s[kind] ?? 0;
+        if (!n) continue;
+        const bh = (n / max) * (h - 28);
+        ctx.fillStyle = KIND_COLOR[kind];
+        ctx.globalAlpha = 0.85;
+        ctx.fillRect(i * bw + 2, y - bh, bw - 4, bh);
+        y -= bh;
+      }
+    });
+    ctx.globalAlpha = 1;
+    const total = totals.reduce((a, b) => a + b, 0);
+    $("capEvents").textContent = `${total} events in 24 h · ${Object.keys(KIND_COLOR).map((k) => `${k.toLowerCase()} ${slots.reduce((t, s) => t + (s[k] ?? 0), 0)}`).join(" · ")}`;
+  }
+
+  function drawViz(now) {
+    const f = state.feed;
+    if (!f) return;
+    const engines = f.engines;
+    drawHeat(engines, now);
+    drawCommits(engines);
+    drawLang(engines);
+    drawBubble(engines, now);
+    drawRecency(engines);
+    drawEvents(now);
   }
 
   $("filter").addEventListener("input", renderGrid);

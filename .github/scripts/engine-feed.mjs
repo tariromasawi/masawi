@@ -136,9 +136,26 @@ const engines = await mapInChunks(repos, CONCURRENCY, async (r) => {
     newEvents.push(...diffEvents(prevById.get(r.name), next));
     return next;
   } catch (err) {
+    // Never reuse previous numbers for a failed read: report the engine as unreadable instead.
     errors.push({ engine: r.name, message: err.message });
-    const old = prevById.get(r.name);
-    return old ? { ...old, stale: true } : null;
+    return {
+      name: r.name,
+      url: r.html_url,
+      description: r.description ?? "",
+      language: r.language ?? "",
+      archived: Boolean(r.archived),
+      stars: r.stargazers_count ?? 0,
+      forks: r.forks_count ?? 0,
+      openIssues: r.open_issues_count ?? 0,
+      pushedAt: r.pushed_at ?? null,
+      commits7d: 0,
+      commits7dCapped: false,
+      status: "unreadable",
+      latestRun: null,
+      release: null,
+      lastCommit: null,
+      observedAt,
+    };
   }
 });
 
@@ -159,6 +176,8 @@ const feed = {
     running: count("running"),
     idle: count("idle"),
     archived: count("archived"),
+    unreadable: count("unreadable"),
+    publicRepos: repos.length,
     commits7d: sum("commits7d"),
     stars: sum("stars"),
     forks: sum("forks"),
