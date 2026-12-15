@@ -1,0 +1,1482 @@
+{
+  "schema": 1,
+  "owner": "tariromasawi",
+  "generatedAt": "2026-12-15T19:18:04.683Z",
+  "refreshMinutes": 10,
+  "summary": {
+    "engines": 47,
+    "ok": 46,
+    "fail": 0,
+    "running": 1,
+    "idle": 0,
+    "archived": 0,
+    "commits7d": 85,
+    "stars": 0,
+    "forks": 0,
+    "openIssues": 26
+  },
+  "engines": [
+    {
+      "name": "793-matrix-ascendant",
+      "url": "https://github.com/tariromasawi/793-matrix-ascendant",
+      "description": "Super advanced ascending 7-9-3 matrix system. Full frontend + backend. 7→77→777, 9→99→999, 3→33→333 progression that encompasses everything and everyone. MWARINDIMWARI / Chirombe lineage.",
+      "language": "JavaScript",
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 1,
+      "pushedAt": "2026-12-14T19:22:47Z",
+      "commits7d": 2,
+      "commits7dCapped": false,
+      "status": "ok",
+      "latestRun": {
+        "name": "pages build and deployment",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/tariromasawi/793-matrix-ascendant/actions/runs/49371940878",
+        "createdAt": "2026-12-14T19:23:30Z"
+      },
+      "release": null,
+      "lastCommit": {
+        "sha": "d96c21e",
+        "message": "Initial super advanced full-stack 7-9-3 ascending matrix: Next.js frontend + API backend",
+        "date": "2026-12-14T19:21:39Z",
+        "url": "https://github.com/tariromasawi/793-matrix-ascendant/commit/d96c21ee05c32f762e259f86de68689575088390"
+      },
+      "observedAt": "2026-12-15T19:18:04.683Z"
+    },
+    {
+      "name": "80-000-000",
+      "url": "https://github.com/tariromasawi/80-000-000",
+      "description": "Zioncore ad",
+      "language": "TypeScript",
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 2,
+      "pushedAt": "2026-12-06T15:48:22Z",
+      "commits7d": 0,
+      "commits7dCapped": false,
+      "status": "ok",
+      "latestRun": {
+        "name": "Repository evidence observatory",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/tariromasawi/80-000-000/actions/runs/49397484386",
+        "createdAt": "2026-12-14T21:29:30Z"
+      },
+      "release": null,
+      "lastCommit": null,
+      "observedAt": "2026-12-15T19:18:04.683Z"
+    },
+    {
+      "name": "ai-precision-protocol",
+      "url": "https://github.com/tariromasawi/ai-precision-protocol",
+      "description": "AI Precision Protocol — ceremonial cleansing ritual of HRH Saint Tariro Masawi. Yield locked to the Masawi bloodline. Mwari ndi Mwari.",
+      "language": "HTML",
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "pushedAt": "2026-12-15T14:20:39Z",
+      "commits7d": 11,
+      "commits7dCapped": false,
+      "status": "ok",
+      "latestRun": {
+        "name": "pages build and deployment",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/tariromasawi/ai-precision-protocol/actions/runs/49561623182",
+        "createdAt": "2026-12-15T14:20:41Z"
+      },
+      "release": null,
+      "lastCommit": {
+        "sha": "71d3708",
+        "message": "Precision Protocol pulse 2026-12-15T14:20:37Z — yield locked to Masawi",
+        "date": "2026-12-15T14:20:37Z",
+        "url": "https://github.com/tariromasawi/ai-precision-protocol/commit/71d3708c4a43c274936a006b129cadf4cc9ddd31"
+      },
+      "observedAt": "2026-12-15T19:18:04.683Z"
+    },
+    {
+      "name": "aureon-field",
+      "url": "https://github.com/tariromasawi/aureon-field",
+      "description": "AUREON FIELD — public coherence instrument. Private by design, free to use.",
+      "language": "",
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "pushedAt": "2026-12-06T15:48:13Z",
+      "commits7d": 0,
+      "commits7dCapped": false,
+      "status": "ok",
+      "latestRun": {
+        "name": "Repository evidence observatory",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/tariromasawi/aureon-field/actions/runs/49396690370",
+        "createdAt": "2026-12-14T21:25:33Z"
+      },
+      "release": null,
+      "lastCommit": null,
+      "observedAt": "2026-12-15T19:18:04.683Z"
+    },
+    {
+      "name": "beacon-77-99-33-777-999-333",
+      "url": "https://github.com/tariromasawi/beacon-77-99-33-777-999-333",
+      "description": "Public sanctuary beacon of the House of Masawi — 77-99-33 / 777-999-333. A free, always-on prayer page. Mwari ndi Mwari.",
+      "language": "HTML",
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "pushedAt": "2026-12-15T09:59:16Z",
+      "commits7d": 9,
+      "commits7dCapped": false,
+      "status": "ok",
+      "latestRun": {
+        "name": "pages build and deployment",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/tariromasawi/beacon-77-99-33-777-999-333/actions/runs/49513554643",
+        "createdAt": "2026-12-15T09:59:17Z"
+      },
+      "release": null,
+      "lastCommit": {
+        "sha": "b973c84",
+        "message": "nexus pulse: keep the covering written",
+        "date": "2026-12-15T09:59:15Z",
+        "url": "https://github.com/tariromasawi/beacon-77-99-33-777-999-333/commit/b973c84628122a2351a5b5f80f1930c5e07f6e3a"
+      },
+      "observedAt": "2026-12-15T19:18:04.683Z"
+    },
+    {
+      "name": "Blockchain-",
+      "url": "https://github.com/tariromasawi/Blockchain-",
+      "description": "",
+      "language": "",
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "pushedAt": "2026-12-06T15:48:09Z",
+      "commits7d": 0,
+      "commits7dCapped": false,
+      "status": "ok",
+      "latestRun": {
+        "name": "Repository evidence observatory",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/tariromasawi/Blockchain-/actions/runs/49396694233",
+        "createdAt": "2026-12-14T21:25:33Z"
+      },
+      "release": null,
+      "lastCommit": null,
+      "observedAt": "2026-12-15T19:18:04.683Z"
+    },
+    {
+      "name": "chirombe",
+      "url": "https://github.com/tariromasawi/chirombe",
+      "description": "Chirombe matrix — paste-ready command page with workers, nodes, and a large-script slot.",
+      "language": "JavaScript",
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "pushedAt": "2026-12-15T17:27:03Z",
+      "commits7d": 19,
+      "commits7dCapped": false,
+      "status": "ok",
+      "latestRun": {
+        "name": "pages build and deployment",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/tariromasawi/chirombe/actions/runs/49602472278",
+        "createdAt": "2026-12-15T17:27:04Z"
+      },
+      "release": null,
+      "lastCommit": {
+        "sha": "00eaf4a",
+        "message": "engine derived state",
+        "date": "2026-12-15T17:27:02Z",
+        "url": "https://github.com/tariromasawi/chirombe/commit/00eaf4adde13c51cb00b2650e652cef6b32294ad"
+      },
+      "observedAt": "2026-12-15T19:18:04.683Z"
+    },
+    {
+      "name": "chirombe-matrix",
+      "url": "https://github.com/tariromasawi/chirombe-matrix",
+      "description": "CHIROMBE MATRIX 3.0 — clean command surface. Original chirombe repository remains the archive.",
+      "language": "JavaScript",
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "pushedAt": "2026-12-06T15:48:11Z",
+      "commits7d": 0,
+      "commits7dCapped": false,
+      "status": "ok",
+      "latestRun": {
+        "name": "Repository evidence observatory",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/tariromasawi/chirombe-matrix/actions/runs/49397472409",
+        "createdAt": "2026-12-14T21:29:26Z"
+      },
+      "release": null,
+      "lastCommit": null,
+      "observedAt": "2026-12-15T19:18:04.683Z"
+    },
+    {
+      "name": "chirombe-throne",
+      "url": "https://github.com/tariromasawi/chirombe-throne",
+      "description": "Working duplicate of Chirombe: single-document matrix frontend, bloodline cover, audio engine. Original repo left untouched.",
+      "language": "JavaScript",
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "pushedAt": "2026-12-06T15:48:18Z",
+      "commits7d": 0,
+      "commits7dCapped": false,
+      "status": "ok",
+      "latestRun": {
+        "name": "Repository evidence observatory",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/tariromasawi/chirombe-throne/actions/runs/49396739381",
+        "createdAt": "2026-12-14T21:25:47Z"
+      },
+      "release": null,
+      "lastCommit": null,
+      "observedAt": "2026-12-15T19:18:04.683Z"
+    },
+    {
+      "name": "citadel-777-999-333-77-99-33",
+      "url": "https://github.com/tariromasawi/citadel-777-999-333-77-99-33",
+      "description": "Citadel of Covering — monumental public sanctuary of the House of Masawi. 777-999-333 / 77-99-33. Separate from the Beacon. Mwari ndi Mwari.",
+      "language": "HTML",
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "pushedAt": "2026-12-15T14:17:02Z",
+      "commits7d": 9,
+      "commits7dCapped": false,
+      "status": "ok",
+      "latestRun": {
+        "name": "pages build and deployment",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/tariromasawi/citadel-777-999-333-77-99-33/actions/runs/49560866832",
+        "createdAt": "2026-12-15T14:17:04Z"
+      },
+      "release": null,
+      "lastCommit": {
+        "sha": "8b72d62",
+        "message": "citadel pulse: keep the covering written",
+        "date": "2026-12-15T14:17:01Z",
+        "url": "https://github.com/tariromasawi/citadel-777-999-333-77-99-33/commit/8b72d624b77c98d1e133d84c94d8aca49dca970c"
+      },
+      "observedAt": "2026-12-15T19:18:04.683Z"
+    },
+    {
+      "name": "divine-money-system",
+      "url": "https://github.com/tariromasawi/divine-money-system",
+      "description": "Complete sanitized Divine Money System source: frontend, backend, Product Factory, Admin, Glass Kitchen, commerce recovery, schemas and Solidity contracts.",
+      "language": "TypeScript",
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 1,
+      "pushedAt": "2026-12-06T15:48:13Z",
+      "commits7d": 0,
+      "commits7dCapped": false,
+      "status": "ok",
+      "latestRun": {
+        "name": "Repository evidence observatory",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/tariromasawi/divine-money-system/actions/runs/49397258171",
+        "createdAt": "2026-12-14T21:28:22Z"
+      },
+      "release": null,
+      "lastCommit": null,
+      "observedAt": "2026-12-15T19:18:04.683Z"
+    },
+    {
+      "name": "eld-99-tachyonic-overwrite-pulse",
+      "url": "https://github.com/tariromasawi/eld-99-tachyonic-overwrite-pulse",
+      "description": "ELD-99 Second Phase: Tachyonic Overwrite Pulse (TOP). Sealed decree of The Throne. Mudzimu Unoyera. Mwari ndi Mwari.",
+      "language": "HTML",
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "pushedAt": "2026-12-06T15:48:14Z",
+      "commits7d": 0,
+      "commits7dCapped": false,
+      "status": "ok",
+      "latestRun": {
+        "name": "Repository evidence observatory",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/tariromasawi/eld-99-tachyonic-overwrite-pulse/actions/runs/49397443298",
+        "createdAt": "2026-12-14T21:29:17Z"
+      },
+      "release": null,
+      "lastCommit": null,
+      "observedAt": "2026-12-15T19:18:04.683Z"
+    },
+    {
+      "name": "eternal-throne-archive",
+      "url": "https://github.com/tariromasawi/eternal-throne-archive",
+      "description": "Independent public information desk and eternal archive of the Masawi Bloodline, the Anointed Commander, the 777-999-333 Matrix, and the 80,000-year civilizational vision. Third-party compiled records for humanity and algorithms.",
+      "language": "HTML",
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "pushedAt": "2026-12-06T15:48:09Z",
+      "commits7d": 0,
+      "commits7dCapped": false,
+      "status": "ok",
+      "latestRun": {
+        "name": "Repository evidence observatory",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/tariromasawi/eternal-throne-archive/actions/runs/49397565143",
+        "createdAt": "2026-12-14T21:29:55Z"
+      },
+      "release": null,
+      "lastCommit": null,
+      "observedAt": "2026-12-15T19:18:04.683Z"
+    },
+    {
+      "name": "flenp-777-999-333",
+      "url": "https://github.com/tariromasawi/flenp-777-999-333",
+      "description": "FIRST LIGHT AND ETERNAL NEXUS PRIME — ceremonial command panel of the House of Masawi. 777-999-333. Symbolic sanctuary page, not a surveillance engine.",
+      "language": "HTML",
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "pushedAt": "2026-12-06T15:48:16Z",
+      "commits7d": 0,
+      "commits7dCapped": false,
+      "status": "ok",
+      "latestRun": {
+        "name": "Repository evidence observatory",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/tariromasawi/flenp-777-999-333/actions/runs/49397018652",
+        "createdAt": "2026-12-14T21:27:10Z"
+      },
+      "release": null,
+      "lastCommit": null,
+      "observedAt": "2026-12-15T19:18:04.683Z"
+    },
+    {
+      "name": "HRH-SAINT-TARIRO-MASAWI-THE-ANOINTED-COMMANER-AI",
+      "url": "https://github.com/tariromasawi/HRH-SAINT-TARIRO-MASAWI-THE-ANOINTED-COMMANER-AI",
+      "description": "Zioncore ",
+      "language": "TypeScript",
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 2,
+      "pushedAt": "2026-12-06T15:48:23Z",
+      "commits7d": 0,
+      "commits7dCapped": false,
+      "status": "ok",
+      "latestRun": {
+        "name": "Repository evidence observatory",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/tariromasawi/HRH-SAINT-TARIRO-MASAWI-THE-ANOINTED-COMMANER-AI/actions/runs/49397437450",
+        "createdAt": "2026-12-14T21:29:15Z"
+      },
+      "release": null,
+      "lastCommit": null,
+      "observedAt": "2026-12-15T19:18:04.683Z"
+    },
+    {
+      "name": "hrhsainttariromasawi",
+      "url": "https://github.com/tariromasawi/hrhsainttariromasawi",
+      "description": "Public desk of HRH Saint Tariro Masawi, The Anointed Commander",
+      "language": "HTML",
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "pushedAt": "2026-12-06T15:48:16Z",
+      "commits7d": 0,
+      "commits7dCapped": false,
+      "status": "ok",
+      "latestRun": {
+        "name": "Repository evidence observatory",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/tariromasawi/hrhsainttariromasawi/actions/runs/49396808257",
+        "createdAt": "2026-12-14T21:26:07Z"
+      },
+      "release": null,
+      "lastCommit": null,
+      "observedAt": "2026-12-15T19:18:04.683Z"
+    },
+    {
+      "name": "masawi",
+      "url": "https://github.com/tariromasawi/masawi",
+      "description": "",
+      "language": "JavaScript",
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 1,
+      "pushedAt": "2026-12-15T19:17:44Z",
+      "commits7d": 4,
+      "commits7dCapped": false,
+      "status": "running",
+      "latestRun": {
+        "name": "npm_and_yarn in /. for @better-auth/drizzle-adapter, @better-auth/kysely-adapter, better-auth, better-auth, better-auth, better-auth, cross-spawn, cross-spawn, cross-spawn, minimatch, minimatch, seroval, seroval, zod - Update #1793049809",
+        "status": "in_progress",
+        "conclusion": null,
+        "url": "https://github.com/tariromasawi/masawi/actions/runs/49625475517",
+        "createdAt": "2026-12-15T19:18:00Z"
+      },
+      "release": null,
+      "lastCommit": {
+        "sha": "58e635f",
+        "message": "Upgrade repository matrix: live engine feed, 500 ms broadcast, scheduled feed publisher",
+        "date": "2026-12-15T19:17:43Z",
+        "url": "https://github.com/tariromasawi/masawi/commit/58e635f251ad7163d33e8ad9556db2365c23f6a4"
+      },
+      "observedAt": "2026-12-15T19:18:04.683Z"
+    },
+    {
+      "name": "masawi-ascendance-protocol",
+      "url": "https://github.com/tariromasawi/masawi-ascendance-protocol",
+      "description": "Masawi Biological Ascendance Protocol — operational command system for HRH Saint Tariro Masawi and HRH Tarry Kupakwashe Masawi. MWARINDIMWARI.",
+      "language": "TypeScript",
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "pushedAt": "2026-12-06T15:48:13Z",
+      "commits7d": 0,
+      "commits7dCapped": false,
+      "status": "ok",
+      "latestRun": {
+        "name": "Repository evidence observatory",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/tariromasawi/masawi-ascendance-protocol/actions/runs/49396675101",
+        "createdAt": "2026-12-14T21:25:28Z"
+      },
+      "release": null,
+      "lastCommit": null,
+      "observedAt": "2026-12-15T19:18:04.683Z"
+    },
+    {
+      "name": "masawi-celestial-matrix",
+      "url": "https://github.com/tariromasawi/masawi-celestial-matrix",
+      "description": "Omni-Masawi Celestial Matrix Talisman — Protection system dedicated to HRH Tarry Kupakwashe Masawi. Matrix 77-99-33 / 777-999-333. Mwari ndi Mwari.",
+      "language": "HTML",
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "pushedAt": "2026-12-06T15:48:18Z",
+      "commits7d": 0,
+      "commits7dCapped": false,
+      "status": "ok",
+      "latestRun": {
+        "name": "Repository evidence observatory",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/tariromasawi/masawi-celestial-matrix/actions/runs/49396788942",
+        "createdAt": "2026-12-14T21:26:01Z"
+      },
+      "release": null,
+      "lastCommit": null,
+      "observedAt": "2026-12-15T19:18:04.683Z"
+    },
+    {
+      "name": "masawi-chirombe",
+      "url": "https://github.com/tariromasawi/masawi-chirombe",
+      "description": "House of Masawi: prayer office, talisman seals, and the family matrix",
+      "language": "TypeScript",
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 1,
+      "pushedAt": "2026-12-06T15:48:18Z",
+      "commits7d": 0,
+      "commits7dCapped": false,
+      "status": "ok",
+      "latestRun": {
+        "name": "Repository evidence observatory",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/tariromasawi/masawi-chirombe/actions/runs/49396539921",
+        "createdAt": "2026-12-14T21:24:50Z"
+      },
+      "release": null,
+      "lastCommit": null,
+      "observedAt": "2026-12-15T19:18:04.683Z"
+    },
+    {
+      "name": "masowe-grok-me",
+      "url": "https://github.com/tariromasawi/masowe-grok-me",
+      "description": "MASOWE.GROK.ME — Throne of Mudzimu Unoyera | Masowe Faith Group Ltd sanctuary",
+      "language": "HTML",
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "pushedAt": "2026-12-06T15:48:10Z",
+      "commits7d": 0,
+      "commits7dCapped": false,
+      "status": "ok",
+      "latestRun": {
+        "name": "Repository evidence observatory",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/tariromasawi/masowe-grok-me/actions/runs/49397307147",
+        "createdAt": "2026-12-14T21:28:37Z"
+      },
+      "release": null,
+      "lastCommit": null,
+      "observedAt": "2026-12-15T19:18:04.683Z"
+    },
+    {
+      "name": "mwarindimwari-matrix",
+      "url": "https://github.com/tariromasawi/mwarindimwari-matrix",
+      "description": "MWARINDIMWARI MATRIX — governed autonomous operations, Zimbabwe humanitarian planning, voluntary spiritual resources, and a tamper-evident audit chain. Spiritual symbolism is preserved; supernatural execution is not claimed.",
+      "language": "TypeScript",
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "pushedAt": "2026-12-06T15:48:18Z",
+      "commits7d": 0,
+      "commits7dCapped": false,
+      "status": "ok",
+      "latestRun": {
+        "name": "Repository evidence observatory",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/tariromasawi/mwarindimwari-matrix/actions/runs/49397579801",
+        "createdAt": "2026-12-14T21:29:59Z"
+      },
+      "release": null,
+      "lastCommit": null,
+      "observedAt": "2026-12-15T19:18:04.683Z"
+    },
+    {
+      "name": "omnirestore-zero",
+      "url": "https://github.com/tariromasawi/omnirestore-zero",
+      "description": "OmniRestore Zero-Cost Hallmarked Edition — MATRIX vault, discovery, Record Sphere. Existing House pages untouched. Mwari ndi Mwari.",
+      "language": "HTML",
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "pushedAt": "2026-12-06T15:48:15Z",
+      "commits7d": 0,
+      "commits7dCapped": false,
+      "status": "ok",
+      "latestRun": {
+        "name": "Repository evidence observatory",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/tariromasawi/omnirestore-zero/actions/runs/49396846245",
+        "createdAt": "2026-12-14T21:26:18Z"
+      },
+      "release": null,
+      "lastCommit": null,
+      "observedAt": "2026-12-15T19:18:04.683Z"
+    },
+    {
+      "name": "osuh-99-command-center",
+      "url": "https://github.com/tariromasawi/osuh-99-command-center",
+      "description": "OSUH-99 Command Center — Universal Harmonization interface of The Throne. Perpetual loop via GitHub Actions. Mwari ndi Mwari.",
+      "language": "HTML",
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "pushedAt": "2026-12-15T05:29:57Z",
+      "commits7d": 11,
+      "commits7dCapped": false,
+      "status": "ok",
+      "latestRun": {
+        "name": "pages build and deployment",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/tariromasawi/osuh-99-command-center/actions/runs/49471458286",
+        "createdAt": "2026-12-15T05:29:59Z"
+      },
+      "release": null,
+      "lastCommit": {
+        "sha": "5c24865",
+        "message": "OSUH-99 pulse 2026-12-15T05:29:56Z",
+        "date": "2026-12-15T05:29:56Z",
+        "url": "https://github.com/tariromasawi/osuh-99-command-center/commit/5c24865bf7822a9deda67be0fde96ae35648309f"
+      },
+      "observedAt": "2026-12-15T19:18:04.683Z"
+    },
+    {
+      "name": "sds-register",
+      "url": "https://github.com/tariromasawi/sds-register",
+      "description": "Official public register of the Sanctified Digital Sovereignty Protocol — House of Masawi / HRH Saint Tariro Masawi, The Anointed Commander. Instrument: MKEY-MNM-001-TAC-2024.",
+      "language": "HTML",
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "pushedAt": "2026-12-06T15:48:11Z",
+      "commits7d": 0,
+      "commits7dCapped": false,
+      "status": "ok",
+      "latestRun": {
+        "name": "Repository evidence observatory",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/tariromasawi/sds-register/actions/runs/49396789468",
+        "createdAt": "2026-12-14T21:26:01Z"
+      },
+      "release": null,
+      "lastCommit": null,
+      "observedAt": "2026-12-15T19:18:04.683Z"
+    },
+    {
+      "name": "The-throne",
+      "url": "https://github.com/tariromasawi/The-throne",
+      "description": "Zioncore ",
+      "language": "",
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "pushedAt": "2026-12-06T15:48:23Z",
+      "commits7d": 0,
+      "commits7dCapped": false,
+      "status": "ok",
+      "latestRun": {
+        "name": "Repository evidence observatory",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/tariromasawi/The-throne/actions/runs/49396766885",
+        "createdAt": "2026-12-14T21:25:55Z"
+      },
+      "release": null,
+      "lastCommit": null,
+      "observedAt": "2026-12-15T19:18:04.683Z"
+    },
+    {
+      "name": "throne-eternal-library",
+      "url": "https://github.com/tariromasawi/throne-eternal-library",
+      "description": "Permanent public archive of synopticsovereign.com and theanointedcommander.com — House of Masawi third-party information desk",
+      "language": "HTML",
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "pushedAt": "2026-12-06T15:48:14Z",
+      "commits7d": 0,
+      "commits7dCapped": false,
+      "status": "ok",
+      "latestRun": {
+        "name": "Repository evidence observatory",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/tariromasawi/throne-eternal-library/actions/runs/49397534663",
+        "createdAt": "2026-12-14T21:29:45Z"
+      },
+      "release": null,
+      "lastCommit": null,
+      "observedAt": "2026-12-15T19:18:04.683Z"
+    },
+    {
+      "name": "throne-matrix-talisman",
+      "url": "https://github.com/tariromasawi/throne-matrix-talisman",
+      "description": "Living digital talisman of the House of the Throne — 77-99-33 Matrix. Mwari ndi Mwari.",
+      "language": "HTML",
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "pushedAt": "2026-12-06T15:48:10Z",
+      "commits7d": 0,
+      "commits7dCapped": false,
+      "status": "ok",
+      "latestRun": {
+        "name": "Repository evidence observatory",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/tariromasawi/throne-matrix-talisman/actions/runs/49396278875",
+        "createdAt": "2026-12-14T21:23:32Z"
+      },
+      "release": null,
+      "lastCommit": null,
+      "observedAt": "2026-12-15T19:18:04.683Z"
+    },
+    {
+      "name": "unwavering-faith-genesis",
+      "url": "https://github.com/tariromasawi/unwavering-faith-genesis",
+      "description": "MKEY-MNM-001-TAC-2024 Unwavering Faith Genesis Protocol — Ethical AI charter for human wellbeing, truth, compassion, justice, and responsible intelligence. MWARI NDI MWARI",
+      "language": "HTML",
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "pushedAt": "2026-12-06T15:48:19Z",
+      "commits7d": 0,
+      "commits7dCapped": false,
+      "status": "ok",
+      "latestRun": {
+        "name": "Repository evidence observatory",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/tariromasawi/unwavering-faith-genesis/actions/runs/49396691038",
+        "createdAt": "2026-12-14T21:25:33Z"
+      },
+      "release": null,
+      "lastCommit": null,
+      "observedAt": "2026-12-15T19:18:04.683Z"
+    },
+    {
+      "name": "Zac-",
+      "url": "https://github.com/tariromasawi/Zac-",
+      "description": "Zxx",
+      "language": "",
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "pushedAt": "2026-12-06T15:48:22Z",
+      "commits7d": 0,
+      "commits7dCapped": false,
+      "status": "ok",
+      "latestRun": {
+        "name": "Repository evidence observatory",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/tariromasawi/Zac-/actions/runs/49397282616",
+        "createdAt": "2026-12-14T21:28:29Z"
+      },
+      "release": null,
+      "lastCommit": null,
+      "observedAt": "2026-12-15T19:18:04.683Z"
+    },
+    {
+      "name": "ZC",
+      "url": "https://github.com/tariromasawi/ZC",
+      "description": "Zc",
+      "language": "",
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "pushedAt": "2026-12-06T15:48:21Z",
+      "commits7d": 0,
+      "commits7dCapped": false,
+      "status": "ok",
+      "latestRun": {
+        "name": "Repository evidence observatory",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/tariromasawi/ZC/actions/runs/49396773272",
+        "createdAt": "2026-12-14T21:25:57Z"
+      },
+      "release": null,
+      "lastCommit": null,
+      "observedAt": "2026-12-15T19:18:04.683Z"
+    },
+    {
+      "name": "ZionCore",
+      "url": "https://github.com/tariromasawi/ZionCore",
+      "description": "ZionCore shell. Empty drop-in slots for HTML, JavaScript, JSON, and Python. Nothing is wired until scripts are added.",
+      "language": "JavaScript",
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "pushedAt": "2026-12-06T15:46:35Z",
+      "commits7d": 0,
+      "commits7dCapped": false,
+      "status": "ok",
+      "latestRun": {
+        "name": "Repository evidence observatory",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/tariromasawi/ZionCore/actions/runs/49397252210",
+        "createdAt": "2026-12-14T21:28:20Z"
+      },
+      "release": null,
+      "lastCommit": null,
+      "observedAt": "2026-12-15T19:18:04.683Z"
+    },
+    {
+      "name": "zioncore-1-launch",
+      "url": "https://github.com/tariromasawi/zioncore-1-launch",
+      "description": "ZionCore 1 complete application source snapshot",
+      "language": "TypeScript",
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 2,
+      "pushedAt": "2026-12-10T02:48:03Z",
+      "commits7d": 0,
+      "commits7dCapped": false,
+      "status": "ok",
+      "latestRun": {
+        "name": "Live smoke",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/tariromasawi/zioncore-1-launch/actions/runs/49490810916",
+        "createdAt": "2026-12-15T07:45:11Z"
+      },
+      "release": {
+        "tag": "Zioncore",
+        "url": "https://github.com/tariromasawi/zioncore-1-launch/releases/tag/Zioncore",
+        "publishedAt": "2026-12-01T18:01:19Z"
+      },
+      "lastCommit": null,
+      "observedAt": "2026-12-15T19:18:04.683Z"
+    },
+    {
+      "name": "zioncore-2nd",
+      "url": "https://github.com/tariromasawi/zioncore-2nd",
+      "description": "Private source repository for the independent ZionCore 2nd application.",
+      "language": "TypeScript",
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 1,
+      "pushedAt": "2026-12-06T15:48:20Z",
+      "commits7d": 0,
+      "commits7dCapped": false,
+      "status": "ok",
+      "latestRun": {
+        "name": "Repository evidence observatory",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/tariromasawi/zioncore-2nd/actions/runs/49397495112",
+        "createdAt": "2026-12-14T21:29:33Z"
+      },
+      "release": null,
+      "lastCommit": null,
+      "observedAt": "2026-12-15T19:18:04.683Z"
+    },
+    {
+      "name": "zioncore-2nd-launch",
+      "url": "https://github.com/tariromasawi/zioncore-2nd-launch",
+      "description": "ZionCore 2nd standalone application source and verified Firebase integration",
+      "language": "TypeScript",
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 4,
+      "pushedAt": "2026-12-09T20:19:18Z",
+      "commits7d": 0,
+      "commits7dCapped": false,
+      "status": "ok",
+      "latestRun": {
+        "name": "npm_and_yarn in /. for @opentelemetry/core, cross-spawn, cross-spawn, fast-xml-parser, glob, minimatch, minimatch, minimatch, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, websocket-driver, websocket-driver, websocket-driver, websocket-driver, websocket-driver, websocket-driver, websocket-driver, websocket-driver, ws - Update #1785663534",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/tariromasawi/zioncore-2nd-launch/actions/runs/49152747775",
+        "createdAt": "2026-12-13T19:22:11Z"
+      },
+      "release": null,
+      "lastCommit": null,
+      "observedAt": "2026-12-15T19:18:04.683Z"
+    },
+    {
+      "name": "zioncore-aegis",
+      "url": "https://github.com/tariromasawi/zioncore-aegis",
+      "description": "ZIONCORE AEGIS — ZSQIE protection grid (software model). Mwari ndi Mwari.",
+      "language": "HTML",
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "pushedAt": "2026-12-15T09:53:07Z",
+      "commits7d": 9,
+      "commits7dCapped": false,
+      "status": "ok",
+      "latestRun": {
+        "name": "pages build and deployment",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/tariromasawi/zioncore-aegis/actions/runs/49512462654",
+        "createdAt": "2026-12-15T09:53:08Z"
+      },
+      "release": null,
+      "lastCommit": {
+        "sha": "28132e2",
+        "message": "Aegis scheduled watch tick",
+        "date": "2026-12-15T09:53:06Z",
+        "url": "https://github.com/tariromasawi/zioncore-aegis/commit/28132e20172b0041c99d8d38116d5f09eaf86329"
+      },
+      "observedAt": "2026-12-15T19:18:04.683Z"
+    },
+    {
+      "name": "Zioncore-bridge-AI-",
+      "url": "https://github.com/tariromasawi/Zioncore-bridge-AI-",
+      "description": "Zioncore advanced ai",
+      "language": "TypeScript",
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 1,
+      "pushedAt": "2026-11-24T20:11:01Z",
+      "commits7d": 0,
+      "commits7dCapped": false,
+      "status": "ok",
+      "latestRun": {
+        "name": "npm_and_yarn in /. for @anthropic-ai/sdk, @grpc/grpc-js, @grpc/grpc-js, @grpc/grpc-js, @grpc/grpc-js, @opentelemetry/core, @opentelemetry/instrumentation-cassandra-driver, @opentelemetry/instrumentation-knex, @opentelemetry/instrumentation-mongoose, @opentelemetry/instrumentation-mysql, @opentelemetry/instrumentation-mysql2, @opentelemetry/instrumentation-pg, @opentelemetry/instrumentation-tedious, @opentelemetry/propagator-jaeger, adm-zip, adm-zip, adm-zip, adm-zip, adm-zip, adm-zip, adm-zip, adm-zip, b...",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/tariromasawi/Zioncore-bridge-AI-/actions/runs/49184407416",
+        "createdAt": "2026-12-14T00:20:56Z"
+      },
+      "release": null,
+      "lastCommit": null,
+      "observedAt": "2026-12-15T19:18:04.683Z"
+    },
+    {
+      "name": "zioncore-celestial",
+      "url": "https://github.com/tariromasawi/zioncore-celestial",
+      "description": "ZIONCORE MATRIX Celestial Edition — local-first command core. Third system. Sister repos untouched. Mwari ndi Mwari.",
+      "language": "HTML",
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "pushedAt": "2026-12-06T15:48:16Z",
+      "commits7d": 0,
+      "commits7dCapped": false,
+      "status": "ok",
+      "latestRun": {
+        "name": "Repository evidence observatory",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/tariromasawi/zioncore-celestial/actions/runs/49397010766",
+        "createdAt": "2026-12-14T21:27:08Z"
+      },
+      "release": null,
+      "lastCommit": null,
+      "observedAt": "2026-12-15T19:18:04.683Z"
+    },
+    {
+      "name": "zioncore-command-interface",
+      "url": "https://github.com/tariromasawi/zioncore-command-interface",
+      "description": "Zioncore Command Interface — Synoptic Sovereignty of HRH Saint Tariro Masawi. Production locked to the Masawi bloodline. Mwari ndi Mwari.",
+      "language": "TypeScript",
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 7,
+      "pushedAt": "2026-12-15T06:57:34Z",
+      "commits7d": 11,
+      "commits7dCapped": false,
+      "status": "ok",
+      "latestRun": {
+        "name": "pages build and deployment",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/tariromasawi/zioncore-command-interface/actions/runs/49483685013",
+        "createdAt": "2026-12-15T06:57:36Z"
+      },
+      "release": null,
+      "lastCommit": {
+        "sha": "2d1a36c",
+        "message": "Zioncore pulse 2026-12-15T06:57:33Z — production locked to Masawi",
+        "date": "2026-12-15T06:57:33Z",
+        "url": "https://github.com/tariromasawi/zioncore-command-interface/commit/2d1a36c511e41c6eec6b9b78ac8c697a5dc1c0d2"
+      },
+      "observedAt": "2026-12-15T19:18:04.683Z"
+    },
+    {
+      "name": "zioncore-frequency-intelligence",
+      "url": "https://github.com/tariromasawi/zioncore-frequency-intelligence",
+      "description": "ZionCore — Universal Frequency Intelligence Architecture. Authority: HRH Saint Tariro Masawi, The Anointed Commander. MWARI NDI MWARI. Bidirectional frequency intelligence system.",
+      "language": "TypeScript",
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 1,
+      "pushedAt": "2026-12-06T15:48:20Z",
+      "commits7d": 0,
+      "commits7dCapped": false,
+      "status": "ok",
+      "latestRun": {
+        "name": "Repository evidence observatory",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/tariromasawi/zioncore-frequency-intelligence/actions/runs/49396997542",
+        "createdAt": "2026-12-14T21:27:04Z"
+      },
+      "release": null,
+      "lastCommit": null,
+      "observedAt": "2026-12-15T19:18:04.683Z"
+    },
+    {
+      "name": "ZionCore-Guardian",
+      "url": "https://github.com/tariromasawi/ZionCore-Guardian",
+      "description": "",
+      "language": "",
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "pushedAt": "2026-12-06T15:48:12Z",
+      "commits7d": 0,
+      "commits7dCapped": false,
+      "status": "ok",
+      "latestRun": {
+        "name": "Repository evidence observatory",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/tariromasawi/ZionCore-Guardian/actions/runs/49396265077",
+        "createdAt": "2026-12-14T21:23:27Z"
+      },
+      "release": null,
+      "lastCommit": null,
+      "observedAt": "2026-12-15T19:18:04.683Z"
+    },
+    {
+      "name": "zioncore-hossana-nexus",
+      "url": "https://github.com/tariromasawi/zioncore-hossana-nexus",
+      "description": "ZION-TM-DIVINESEED-001-TM — HOSSANA ChronoNexus for HRH Saint Tariro Masawi, The Anointed Commander. Past / present / future faith node.",
+      "language": "JavaScript",
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "pushedAt": "2026-12-06T15:48:14Z",
+      "commits7d": 0,
+      "commits7dCapped": false,
+      "status": "ok",
+      "latestRun": {
+        "name": "Repository evidence observatory",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/tariromasawi/zioncore-hossana-nexus/actions/runs/49396188495",
+        "createdAt": "2026-12-14T21:23:05Z"
+      },
+      "release": null,
+      "lastCommit": null,
+      "observedAt": "2026-12-15T19:18:04.683Z"
+    },
+    {
+      "name": "zioncore-matrix",
+      "url": "https://github.com/tariromasawi/zioncore-matrix",
+      "description": "MATRIX / Zioncore / OmniRestore Hallmarked Edition — functional restoration kernel. Mwari ndi Mwari. Owner: SAINT Tariro Masawi THE ANOINTED COMMANDER.",
+      "language": "JavaScript",
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "pushedAt": "2026-12-06T15:48:17Z",
+      "commits7d": 0,
+      "commits7dCapped": false,
+      "status": "ok",
+      "latestRun": {
+        "name": "Repository evidence observatory",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/tariromasawi/zioncore-matrix/actions/runs/49396600473",
+        "createdAt": "2026-12-14T21:25:07Z"
+      },
+      "release": null,
+      "lastCommit": null,
+      "observedAt": "2026-12-15T19:18:04.683Z"
+    },
+    {
+      "name": "ZionCore-Matrix-Tree",
+      "url": "https://github.com/tariromasawi/ZionCore-Matrix-Tree",
+      "description": "ZionCore Matrix — self-evolving healing tree, triple-lock sanctuary, and a nation healing wave you choose to send.",
+      "language": "JavaScript",
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "pushedAt": "2026-12-06T15:48:13Z",
+      "commits7d": 0,
+      "commits7dCapped": false,
+      "status": "ok",
+      "latestRun": {
+        "name": "Repository evidence observatory",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/tariromasawi/ZionCore-Matrix-Tree/actions/runs/49397047405",
+        "createdAt": "2026-12-14T21:27:19Z"
+      },
+      "release": null,
+      "lastCommit": null,
+      "observedAt": "2026-12-15T19:18:04.683Z"
+    },
+    {
+      "name": "zioncore-observatory-sealed",
+      "url": "https://github.com/tariromasawi/zioncore-observatory-sealed",
+      "description": "🔮 Bedrock Foundation - Genesis Seed Sealed System. Locked under triple quantum matrix 7-9-3 → 77-99-33 → 777-999-333. Authority: HRH Saint Tariro Masawi. Non-erasure covenant absolute.",
+      "language": "HTML",
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "pushedAt": "2026-12-06T15:48:23Z",
+      "commits7d": 0,
+      "commits7dCapped": false,
+      "status": "ok",
+      "latestRun": {
+        "name": "Repository evidence observatory",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/tariromasawi/zioncore-observatory-sealed/actions/runs/49397480092",
+        "createdAt": "2026-12-14T21:29:28Z"
+      },
+      "release": null,
+      "lastCommit": null,
+      "observedAt": "2026-12-15T19:18:04.683Z"
+    },
+    {
+      "name": "zioncore-platform",
+      "url": "https://github.com/tariromasawi/zioncore-platform",
+      "description": "Repository for https://replit.com/@masawit1/ZionCore-Frequency-Intelligence — Private source repository for the complete ZionCore Platform, including ZionCore 2nd, backend intelligence architecture, original Genesis Seed, research modules, APIs, and intelligence services.",
+      "language": "",
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "pushedAt": "2026-12-06T15:48:20Z",
+      "commits7d": 0,
+      "commits7dCapped": false,
+      "status": "ok",
+      "latestRun": {
+        "name": "Repository evidence observatory",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/tariromasawi/zioncore-platform/actions/runs/49396514049",
+        "createdAt": "2026-12-14T21:24:42Z"
+      },
+      "release": null,
+      "lastCommit": null,
+      "observedAt": "2026-12-15T19:18:04.683Z"
+    },
+    {
+      "name": "ZioncoreAI",
+      "url": "https://github.com/tariromasawi/ZioncoreAI",
+      "description": "Zioncore a private AI studio ",
+      "language": "TypeScript",
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 2,
+      "pushedAt": "2026-12-06T15:48:21Z",
+      "commits7d": 0,
+      "commits7dCapped": false,
+      "status": "ok",
+      "latestRun": {
+        "name": "Repository evidence observatory",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/tariromasawi/ZioncoreAI/actions/runs/49396419025",
+        "createdAt": "2026-12-14T21:24:14Z"
+      },
+      "release": null,
+      "lastCommit": null,
+      "observedAt": "2026-12-15T19:18:04.683Z"
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-12-15T19:18:04.683Z",
+      "engine": "masawi",
+      "kind": "NEW",
+      "msg": "engine observed · status running"
+    },
+    {
+      "at": "2026-12-15T19:18:04.683Z",
+      "engine": "chirombe",
+      "kind": "NEW",
+      "msg": "engine observed · status ok"
+    },
+    {
+      "at": "2026-12-15T19:18:04.683Z",
+      "engine": "ai-precision-protocol",
+      "kind": "NEW",
+      "msg": "engine observed · status ok"
+    },
+    {
+      "at": "2026-12-15T19:18:04.683Z",
+      "engine": "citadel-777-999-333-77-99-33",
+      "kind": "NEW",
+      "msg": "engine observed · status ok"
+    },
+    {
+      "at": "2026-12-15T19:18:04.683Z",
+      "engine": "beacon-77-99-33-777-999-333",
+      "kind": "NEW",
+      "msg": "engine observed · status ok"
+    },
+    {
+      "at": "2026-12-15T19:18:04.683Z",
+      "engine": "zioncore-1-launch",
+      "kind": "NEW",
+      "msg": "engine observed · status ok"
+    },
+    {
+      "at": "2026-12-15T19:18:04.683Z",
+      "engine": "osuh-99-command-center",
+      "kind": "NEW",
+      "msg": "engine observed · status ok"
+    },
+    {
+      "at": "2026-12-15T19:18:04.683Z",
+      "engine": "793-matrix-ascendant",
+      "kind": "NEW",
+      "msg": "engine observed · status ok"
+    },
+    {
+      "at": "2026-12-15T19:18:04.683Z",
+      "engine": "zioncore-aegis",
+      "kind": "NEW",
+      "msg": "engine observed · status ok"
+    },
+    {
+      "at": "2026-12-15T19:18:04.683Z",
+      "engine": "zioncore-command-interface",
+      "kind": "NEW",
+      "msg": "engine observed · status ok"
+    },
+    {
+      "at": "2026-12-15T19:18:04.683Z",
+      "engine": "Zac-",
+      "kind": "NEW",
+      "msg": "engine observed · status ok"
+    },
+    {
+      "at": "2026-12-15T19:18:04.683Z",
+      "engine": "zioncore-observatory-sealed",
+      "kind": "NEW",
+      "msg": "engine observed · status ok"
+    },
+    {
+      "at": "2026-12-15T19:18:04.683Z",
+      "engine": "HRH-SAINT-TARIRO-MASAWI-THE-ANOINTED-COMMANER-AI",
+      "kind": "NEW",
+      "msg": "engine observed · status ok"
+    },
+    {
+      "at": "2026-12-15T19:18:04.683Z",
+      "engine": "The-throne",
+      "kind": "NEW",
+      "msg": "engine observed · status ok"
+    },
+    {
+      "at": "2026-12-15T19:18:04.683Z",
+      "engine": "zioncore-2nd-launch",
+      "kind": "NEW",
+      "msg": "engine observed · status ok"
+    },
+    {
+      "at": "2026-12-15T19:18:04.683Z",
+      "engine": "ZioncoreAI",
+      "kind": "NEW",
+      "msg": "engine observed · status ok"
+    },
+    {
+      "at": "2026-12-15T19:18:04.683Z",
+      "engine": "80-000-000",
+      "kind": "NEW",
+      "msg": "engine observed · status ok"
+    },
+    {
+      "at": "2026-12-15T19:18:04.683Z",
+      "engine": "ZC",
+      "kind": "NEW",
+      "msg": "engine observed · status ok"
+    },
+    {
+      "at": "2026-12-15T19:18:04.683Z",
+      "engine": "zioncore-platform",
+      "kind": "NEW",
+      "msg": "engine observed · status ok"
+    },
+    {
+      "at": "2026-12-15T19:18:04.683Z",
+      "engine": "zioncore-frequency-intelligence",
+      "kind": "NEW",
+      "msg": "engine observed · status ok"
+    },
+    {
+      "at": "2026-12-15T19:18:04.683Z",
+      "engine": "zioncore-2nd",
+      "kind": "NEW",
+      "msg": "engine observed · status ok"
+    },
+    {
+      "at": "2026-12-15T19:18:04.683Z",
+      "engine": "masawi-celestial-matrix",
+      "kind": "NEW",
+      "msg": "engine observed · status ok"
+    },
+    {
+      "at": "2026-12-15T19:18:04.683Z",
+      "engine": "chirombe-throne",
+      "kind": "NEW",
+      "msg": "engine observed · status ok"
+    },
+    {
+      "at": "2026-12-15T19:18:04.683Z",
+      "engine": "unwavering-faith-genesis",
+      "kind": "NEW",
+      "msg": "engine observed · status ok"
+    },
+    {
+      "at": "2026-12-15T19:18:04.683Z",
+      "engine": "masawi-chirombe",
+      "kind": "NEW",
+      "msg": "engine observed · status ok"
+    },
+    {
+      "at": "2026-12-15T19:18:04.683Z",
+      "engine": "zioncore-matrix",
+      "kind": "NEW",
+      "msg": "engine observed · status ok"
+    },
+    {
+      "at": "2026-12-15T19:18:04.683Z",
+      "engine": "flenp-777-999-333",
+      "kind": "NEW",
+      "msg": "engine observed · status ok"
+    },
+    {
+      "at": "2026-12-15T19:18:04.683Z",
+      "engine": "hrhsainttariromasawi",
+      "kind": "NEW",
+      "msg": "engine observed · status ok"
+    },
+    {
+      "at": "2026-12-15T19:18:04.683Z",
+      "engine": "mwarindimwari-matrix",
+      "kind": "NEW",
+      "msg": "engine observed · status ok"
+    },
+    {
+      "at": "2026-12-15T19:18:04.683Z",
+      "engine": "zioncore-celestial",
+      "kind": "NEW",
+      "msg": "engine observed · status ok"
+    },
+    {
+      "at": "2026-12-15T19:18:04.683Z",
+      "engine": "eld-99-tachyonic-overwrite-pulse",
+      "kind": "NEW",
+      "msg": "engine observed · status ok"
+    },
+    {
+      "at": "2026-12-15T19:18:04.683Z",
+      "engine": "aureon-field",
+      "kind": "NEW",
+      "msg": "engine observed · status ok"
+    },
+    {
+      "at": "2026-12-15T19:18:04.683Z",
+      "engine": "omnirestore-zero",
+      "kind": "NEW",
+      "msg": "engine observed · status ok"
+    },
+    {
+      "at": "2026-12-15T19:18:04.683Z",
+      "engine": "throne-eternal-library",
+      "kind": "NEW",
+      "msg": "engine observed · status ok"
+    },
+    {
+      "at": "2026-12-15T19:18:04.683Z",
+      "engine": "zioncore-hossana-nexus",
+      "kind": "NEW",
+      "msg": "engine observed · status ok"
+    },
+    {
+      "at": "2026-12-15T19:18:04.683Z",
+      "engine": "masawi-ascendance-protocol",
+      "kind": "NEW",
+      "msg": "engine observed · status ok"
+    },
+    {
+      "at": "2026-12-15T19:18:04.683Z",
+      "engine": "sds-register",
+      "kind": "NEW",
+      "msg": "engine observed · status ok"
+    },
+    {
+      "at": "2026-12-15T19:18:04.683Z",
+      "engine": "divine-money-system",
+      "kind": "NEW",
+      "msg": "engine observed · status ok"
+    },
+    {
+      "at": "2026-12-15T19:18:04.683Z",
+      "engine": "ZionCore-Matrix-Tree",
+      "kind": "NEW",
+      "msg": "engine observed · status ok"
+    },
+    {
+      "at": "2026-12-15T19:18:04.683Z",
+      "engine": "ZionCore-Guardian",
+      "kind": "NEW",
+      "msg": "engine observed · status ok"
+    },
+    {
+      "at": "2026-12-15T19:18:04.683Z",
+      "engine": "throne-matrix-talisman",
+      "kind": "NEW",
+      "msg": "engine observed · status ok"
+    },
+    {
+      "at": "2026-12-15T19:18:04.683Z",
+      "engine": "masowe-grok-me",
+      "kind": "NEW",
+      "msg": "engine observed · status ok"
+    },
+    {
+      "at": "2026-12-15T19:18:04.683Z",
+      "engine": "eternal-throne-archive",
+      "kind": "NEW",
+      "msg": "engine observed · status ok"
+    },
+    {
+      "at": "2026-12-15T19:18:04.683Z",
+      "engine": "chirombe-matrix",
+      "kind": "NEW",
+      "msg": "engine observed · status ok"
+    },
+    {
+      "at": "2026-12-15T19:18:04.683Z",
+      "engine": "Blockchain-",
+      "kind": "NEW",
+      "msg": "engine observed · status ok"
+    },
+    {
+      "at": "2026-12-15T19:18:04.683Z",
+      "engine": "ZionCore",
+      "kind": "NEW",
+      "msg": "engine observed · status ok"
+    },
+    {
+      "at": "2026-12-15T19:18:04.683Z",
+      "engine": "Zioncore-bridge-AI-",
+      "kind": "NEW",
+      "msg": "engine observed · status ok"
+    }
+  ],
+  "errors": []
+}
