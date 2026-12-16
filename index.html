@@ -39,6 +39,7 @@
   .led { width:.6rem; height:.6rem; border-radius:50%; flex:none; background:var(--idle); }
   .s-ok .led { background:var(--ok); box-shadow:0 0 .5rem var(--ok); }
   .s-fail .led { background:var(--fail); box-shadow:0 0 .5rem var(--fail); }
+  .s-unreadable .led { background:#ef4444; }
   .s-running .led { background:var(--run); box-shadow:0 0 .5rem var(--run); animation: pulse .8s ease-in-out infinite; }
   .name { font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .desc { color:var(--muted); font-size:.8rem; margin:.35rem 0 .5rem; min-height:2.4em; }
@@ -50,6 +51,11 @@
   .bhead { padding:.5rem .75rem; border-bottom:1px solid rgba(61,154,98,.4); font-size:.75rem; letter-spacing:.1em; color:var(--muted); }
   pre { margin:0; padding:.75rem; height:16rem; overflow:hidden; display:flex; flex-direction:column-reverse; font-size:.78rem; line-height:1.4; white-space:pre-wrap; word-break:break-word; }
   .k-PUSH { color:var(--ok); } .k-STATUS { color:var(--run); } .k-RELEASE { color:#fde68a; } .k-NEW, .k-TICK { color:#6b8f72; } .k-FAIL { color:var(--fail); }
+  .viz { display:grid; gap:.75rem; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); margin-top:1.25rem; }
+  .viz figure { margin:0; background:rgba(7,20,12,.9); border:1px solid rgba(61,154,98,.55); border-radius:.6rem; padding:.6rem .7rem; }
+  .viz h3 { margin:0 0 .4rem; font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); font-weight:600; }
+  .viz canvas { display:block; width:100%; height:180px; }
+  .viz figcaption { font-size:.72rem; color:var(--muted); margin-top:.4rem; min-height:1.2em; }
   .panel { position:fixed; left:0; right:0; bottom:0; max-height:50vh; overflow:auto; background:rgba(7,20,12,.97); border-top:1px solid var(--ring); padding:1rem 1.25rem; display:none; }
   .panel.open { display:block; }
   .panel h2 { margin:0 0 .5rem; font-size:1.05rem; }
@@ -86,6 +92,15 @@
   <div class="meta" id="meta">Reading engine feed…</div>
   <div class="err" id="err" role="alert"></div>
   <div class="grid" id="grid"></div>
+
+  <section class="viz" aria-label="Live visualisations">
+    <figure><h3>Status matrix · live heat</h3><canvas id="vHeat" aria-label="Engine status heatmap"></canvas><figcaption id="capHeat"></figcaption></figure>
+    <figure><h3>Commit pulse · 7 days</h3><canvas id="vCommits" aria-label="Commits per engine"></canvas><figcaption id="capCommits"></figcaption></figure>
+    <figure><h3>Language mix</h3><canvas id="vLang" aria-label="Language distribution"></canvas><figcaption id="capLang"></figcaption></figure>
+    <figure><h3>Stars × issues × forks</h3><canvas id="vBubble" aria-label="Popularity bubble chart"></canvas><figcaption id="capBubble"></figcaption></figure>
+    <figure><h3>Recency of last push</h3><canvas id="vRecency" aria-label="Push recency histogram"></canvas><figcaption id="capRecency"></figcaption></figure>
+    <figure><h3>Event flow · 24 h</h3><canvas id="vEvents" aria-label="Events per hour"></canvas><figcaption id="capEvents"></figcaption></figure>
+  </section>
 
   <section class="broadcast" aria-label="Live broadcast">
     <div class="bhead">BROADCAST · <span id="bstate">connecting</span> · display ticks every 500 ms · feed re-read every 30 s</div>
