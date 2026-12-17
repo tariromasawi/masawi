@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "owner": "tariromasawi",
-  "generatedAt": "2026-12-17T13:50:16.428Z",
+  "generatedAt": "2026-12-17T18:43:40.811Z",
   "refreshMinutes": 10,
   "includesPrivate": false,
   "summary": {
@@ -13,7 +13,7 @@
     "archived": 0,
     "unreadable": 0,
     "publicRepos": 47,
-    "commits7d": 103,
+    "commits7d": 102,
     "stars": 0,
     "forks": 0,
     "openIssues": 27
@@ -46,7 +46,7 @@
         "date": "2026-12-14T19:21:39Z",
         "url": "https://github.com/tariromasawi/793-matrix-ascendant/commit/d96c21ee05c32f762e259f86de68689575088390"
       },
-      "observedAt": "2026-12-17T13:50:16.428Z",
+      "observedAt": "2026-12-17T18:43:40.811Z",
       "private": false
     },
     {
@@ -71,7 +71,7 @@
       },
       "release": null,
       "lastCommit": null,
-      "observedAt": "2026-12-17T13:50:16.428Z",
+      "observedAt": "2026-12-17T18:43:40.811Z",
       "private": false
     },
     {
@@ -101,7 +101,7 @@
         "date": "2026-12-17T13:42:25Z",
         "url": "https://github.com/tariromasawi/ai-precision-protocol/commit/c014216b02c07debb503b2e86c0ad8770ad293ba"
       },
-      "observedAt": "2026-12-17T13:50:16.428Z",
+      "observedAt": "2026-12-17T18:43:40.811Z",
       "private": false
     },
     {
@@ -126,7 +126,7 @@
       },
       "release": null,
       "lastCommit": null,
-      "observedAt": "2026-12-17T13:50:16.428Z",
+      "observedAt": "2026-12-17T18:43:40.811Z",
       "private": false
     },
     {
@@ -139,7 +139,7 @@
       "forks": 0,
       "openIssues": 0,
       "pushedAt": "2026-12-17T12:52:23Z",
-      "commits7d": 12,
+      "commits7d": 11,
       "commits7dCapped": false,
       "status": "ok",
       "latestRun": {
@@ -156,7 +156,7 @@
         "date": "2026-12-17T12:52:22Z",
         "url": "https://github.com/tariromasawi/beacon-77-99-33-777-999-333/commit/79896b9a08454d0d206047a80738d5533d3eb58d"
       },
-      "observedAt": "2026-12-17T13:50:16.428Z",
+      "observedAt": "2026-12-17T18:43:40.811Z",
       "private": false
     },
     {
@@ -181,7 +181,7 @@
       },
       "release": null,
       "lastCommit": null,
-      "observedAt": "2026-12-17T13:50:16.428Z",
+      "observedAt": "2026-12-17T18:43:40.811Z",
       "private": false
     },
     {
@@ -194,7 +194,7 @@
       "forks": 0,
       "openIssues": 0,
       "pushedAt": "2026-12-17T12:42:56Z",
-      "commits7d": 23,
+      "commits7d": 22,
       "commits7dCapped": false,
       "status": "ok",
       "latestRun": {
@@ -211,7 +211,7 @@
         "date": "2026-12-17T12:42:54Z",
         "url": "https://github.com/tariromasawi/chirombe/commit/610d84b2af142eaf04f8f2416bffcbce6d5c81d2"
       },
-      "observedAt": "2026-12-17T13:50:16.428Z",
+      "observedAt": "2026-12-17T18:43:40.811Z",
       "private": false
     },
     {
@@ -236,7 +236,7 @@
       },
       "release": null,
       "lastCommit": null,
-      "observedAt": "2026-12-17T13:50:16.428Z",
+      "observedAt": "2026-12-17T18:43:40.811Z",
       "private": false
     },
     {
@@ -261,7 +261,7 @@
       },
       "release": null,
       "lastCommit": null,
-      "observedAt": "2026-12-17T13:50:16.428Z",
+      "observedAt": "2026-12-17T18:43:40.811Z",
       "private": false
     },
     {
@@ -291,7 +291,7 @@
         "date": "2026-12-17T13:37:45Z",
         "url": "https://github.com/tariromasawi/citadel-777-999-333-77-99-33/commit/50fb8e6c78ca7771f5dc3b52a06c7196f00c68ee"
       },
-      "observedAt": "2026-12-17T13:50:16.428Z",
+      "observedAt": "2026-12-17T18:43:40.811Z",
       "private": false
     },
     {
@@ -311,12 +311,12 @@
         "name": "npm_and_yarn in /. for @babel/core, @hono/node-server, @hono/node-server, @tootallnate/once, adm-zip, adm-zip, adm-zip, adm-zip, adm-zip, adm-zip, adm-zip, baseline-browser-mapping, body-parser, body-parser, brace-expansion, brace-expansion, brace-expansion, brace-expansion, brace-expansion, brace-expansion, brace-expansion, browserslist, cross-spawn, cross-spawn, cross-spawn, drizzle-orm, esbuild, fast-uri, fast-uri, fast-uri, fast-uri, fast-xml-parser, fast-xml-parser, follow-redirects, glob, glob, hon...",
         "status": "completed",
         "conclusion": "success",
-        "url": "https://github.com/tariromasawi/divine-money-system/actions/runs/50060867339",
-        "createdAt": "2026-12-17T13:11:58Z"
+        "url": "https://github.com/tariromasawi/divine-money-system/actions/runs/50101784574",
+        "createdAt": "2026-12-17T16:30:40Z"
       },
       "release": null,
       "lastCommit": null,
-      "observedAt": "2026-12-17T13:50:16.428Z",
+      "observedAt": "2026-12-17T18:43:40.811Z",
       "private": false
     },
     {
@@ -341,7 +341,7 @@
       },
       "release": null,
       "lastCommit": null,
-      "observedAt": "2026-12-17T13:50:16.428Z",
+      "observedAt": "2026-12-17T18:43:40.811Z",
       "private": false
     },
     {
@@ -366,7 +366,7 @@
       },
       "release": null,
       "lastCommit": null,
-      "observedAt": "2026-12-17T13:50:16.428Z",
+      "observedAt": "2026-12-17T18:43:40.811Z",
       "private": false
     },
     {
@@ -391,7 +391,7 @@
       },
       "release": null,
       "lastCommit": null,
-      "observedAt": "2026-12-17T13:50:16.428Z",
+      "observedAt": "2026-12-17T18:43:40.811Z",
       "private": false
     },
     {
@@ -416,7 +416,7 @@
       },
       "release": null,
       "lastCommit": null,
-      "observedAt": "2026-12-17T13:50:16.428Z",
+      "observedAt": "2026-12-17T18:43:40.811Z",
       "private": false
     },
     {
@@ -441,7 +441,7 @@
       },
       "release": null,
       "lastCommit": null,
-      "observedAt": "2026-12-17T13:50:16.428Z",
+      "observedAt": "2026-12-17T18:43:40.811Z",
       "private": false
     },
     {
@@ -453,7 +453,7 @@
       "stars": 0,
       "forks": 0,
       "openIssues": 1,
-      "pushedAt": "2026-12-17T06:48:08Z",
+      "pushedAt": "2026-12-17T13:50:22Z",
       "commits7d": 6,
       "commits7dCapped": false,
       "status": "running",
@@ -461,8 +461,8 @@
         "name": "Engine feed",
         "status": "in_progress",
         "conclusion": null,
-        "url": "https://github.com/tariromasawi/masawi/actions/runs/50068174510",
-        "createdAt": "2026-12-17T13:50:06Z"
+        "url": "https://github.com/tariromasawi/masawi/actions/runs/50129441002",
+        "createdAt": "2026-12-17T18:43:28Z"
       },
       "release": null,
       "lastCommit": {
@@ -471,7 +471,7 @@
         "date": "2026-12-15T19:27:34Z",
         "url": "https://github.com/tariromasawi/masawi/commit/bce91770202a5b174a87759cea3a8a25ee24a2cd"
       },
-      "observedAt": "2026-12-17T13:50:16.428Z",
+      "observedAt": "2026-12-17T18:43:40.811Z",
       "private": false
     },
     {
@@ -496,7 +496,7 @@
       },
       "release": null,
       "lastCommit": null,
-      "observedAt": "2026-12-17T13:50:16.428Z",
+      "observedAt": "2026-12-17T18:43:40.811Z",
       "private": false
     },
     {
@@ -521,7 +521,7 @@
       },
       "release": null,
       "lastCommit": null,
-      "observedAt": "2026-12-17T13:50:16.428Z",
+      "observedAt": "2026-12-17T18:43:40.811Z",
       "private": false
     },
     {
@@ -546,7 +546,7 @@
       },
       "release": null,
       "lastCommit": null,
-      "observedAt": "2026-12-17T13:50:16.428Z",
+      "observedAt": "2026-12-17T18:43:40.811Z",
       "private": false
     },
     {
@@ -571,7 +571,7 @@
       },
       "release": null,
       "lastCommit": null,
-      "observedAt": "2026-12-17T13:50:16.428Z",
+      "observedAt": "2026-12-17T18:43:40.811Z",
       "private": false
     },
     {
@@ -596,7 +596,7 @@
       },
       "release": null,
       "lastCommit": null,
-      "observedAt": "2026-12-17T13:50:16.428Z",
+      "observedAt": "2026-12-17T18:43:40.811Z",
       "private": false
     },
     {
@@ -621,7 +621,7 @@
       },
       "release": null,
       "lastCommit": null,
-      "observedAt": "2026-12-17T13:50:16.428Z",
+      "observedAt": "2026-12-17T18:43:40.811Z",
       "private": false
     },
     {
@@ -633,25 +633,25 @@
       "stars": 0,
       "forks": 0,
       "openIssues": 0,
-      "pushedAt": "2026-12-17T10:19:46Z",
-      "commits7d": 12,
+      "pushedAt": "2026-12-17T16:48:18Z",
+      "commits7d": 13,
       "commits7dCapped": false,
       "status": "ok",
       "latestRun": {
         "name": "pages build and deployment",
         "status": "completed",
         "conclusion": "success",
-        "url": "https://github.com/tariromasawi/osuh-99-command-center/actions/runs/50030112521",
-        "createdAt": "2026-12-17T10:19:47Z"
+        "url": "https://github.com/tariromasawi/osuh-99-command-center/actions/runs/50105562886",
+        "createdAt": "2026-12-17T16:48:20Z"
       },
       "release": null,
       "lastCommit": {
-        "sha": "a0210f6",
-        "message": "OSUH-99 pulse 2026-12-17T10:19:45Z",
-        "date": "2026-12-17T10:19:45Z",
-        "url": "https://github.com/tariromasawi/osuh-99-command-center/commit/a0210f6db1d151bfc157b6cc65daee0a9e50931a"
+        "sha": "828c1cd",
+        "message": "OSUH-99 pulse 2026-12-17T16:48:16Z",
+        "date": "2026-12-17T16:48:16Z",
+        "url": "https://github.com/tariromasawi/osuh-99-command-center/commit/828c1cd5b40a197f241723f0cf9b0a976de0a595"
       },
-      "observedAt": "2026-12-17T13:50:16.428Z",
+      "observedAt": "2026-12-17T18:43:40.811Z",
       "private": false
     },
     {
@@ -676,7 +676,7 @@
       },
       "release": null,
       "lastCommit": null,
-      "observedAt": "2026-12-17T13:50:16.428Z",
+      "observedAt": "2026-12-17T18:43:40.811Z",
       "private": false
     },
     {
@@ -701,7 +701,7 @@
       },
       "release": null,
       "lastCommit": null,
-      "observedAt": "2026-12-17T13:50:16.428Z",
+      "observedAt": "2026-12-17T18:43:40.811Z",
       "private": false
     },
     {
@@ -726,7 +726,7 @@
       },
       "release": null,
       "lastCommit": null,
-      "observedAt": "2026-12-17T13:50:16.428Z",
+      "observedAt": "2026-12-17T18:43:40.811Z",
       "private": false
     },
     {
@@ -751,7 +751,7 @@
       },
       "release": null,
       "lastCommit": null,
-      "observedAt": "2026-12-17T13:50:16.428Z",
+      "observedAt": "2026-12-17T18:43:40.811Z",
       "private": false
     },
     {
@@ -776,7 +776,7 @@
       },
       "release": null,
       "lastCommit": null,
-      "observedAt": "2026-12-17T13:50:16.428Z",
+      "observedAt": "2026-12-17T18:43:40.811Z",
       "private": false
     },
     {
@@ -801,7 +801,7 @@
       },
       "release": null,
       "lastCommit": null,
-      "observedAt": "2026-12-17T13:50:16.428Z",
+      "observedAt": "2026-12-17T18:43:40.811Z",
       "private": false
     },
     {
@@ -826,7 +826,7 @@
       },
       "release": null,
       "lastCommit": null,
-      "observedAt": "2026-12-17T13:50:16.428Z",
+      "observedAt": "2026-12-17T18:43:40.811Z",
       "private": false
     },
     {
@@ -851,7 +851,7 @@
       },
       "release": null,
       "lastCommit": null,
-      "observedAt": "2026-12-17T13:50:16.428Z",
+      "observedAt": "2026-12-17T18:43:40.811Z",
       "private": false
     },
     {
@@ -871,8 +871,8 @@
         "name": "Live smoke",
         "status": "completed",
         "conclusion": "success",
-        "url": "https://github.com/tariromasawi/zioncore-1-launch/actions/runs/50037752776",
-        "createdAt": "2026-12-17T11:02:50Z"
+        "url": "https://github.com/tariromasawi/zioncore-1-launch/actions/runs/50111226430",
+        "createdAt": "2026-12-17T17:14:46Z"
       },
       "release": {
         "tag": "Zioncore",
@@ -880,7 +880,7 @@
         "publishedAt": "2026-12-01T18:01:19Z"
       },
       "lastCommit": null,
-      "observedAt": "2026-12-17T13:50:16.428Z",
+      "observedAt": "2026-12-17T18:43:40.811Z",
       "private": false
     },
     {
@@ -897,15 +897,15 @@
       "commits7dCapped": false,
       "status": "ok",
       "latestRun": {
-        "name": "Repository evidence observatory",
+        "name": "npm_and_yarn in /. for @opentelemetry/core, cross-spawn, cross-spawn, cross-spawn, fast-xml-parser, glob, glob, minimatch, minimatch, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, websocket-driver, websocket-driver, websocket-driver, websocket-driver, websocket-driver, websocket-driver, websocket-driver, websocket-driver, ws - Update #1798680712",
         "status": "completed",
         "conclusion": "success",
-        "url": "https://github.com/tariromasawi/zioncore-2nd/actions/runs/49397495112",
-        "createdAt": "2026-12-14T21:29:33Z"
+        "url": "https://github.com/tariromasawi/zioncore-2nd/actions/runs/50093565485",
+        "createdAt": "2026-12-17T15:50:52Z"
       },
       "release": null,
       "lastCommit": null,
-      "observedAt": "2026-12-17T13:50:16.428Z",
+      "observedAt": "2026-12-17T18:43:40.811Z",
       "private": false
     },
     {
@@ -922,15 +922,15 @@
       "commits7dCapped": false,
       "status": "ok",
       "latestRun": {
-        "name": "npm_and_yarn in /. for @opentelemetry/core, cross-spawn, cross-spawn, fast-xml-parser, glob, minimatch, minimatch, minimatch, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, websocket-driver, websocket-driver, websocket-driver, websocket-driver, websocket-driver, websocket-driver, websocket-driver, websocket-driver, ws - Update #1785663534",
+        "name": "npm_and_yarn in /. for @opentelemetry/core, cross-spawn, cross-spawn, fast-xml-parser, glob, minimatch, minimatch, minimatch, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, tar, websocket-driver, websocket-driver, websocket-driver, websocket-driver, websocket-driver, websocket-driver, websocket-driver, websocket-driver, ws - Update #1798683057",
         "status": "completed",
         "conclusion": "success",
-        "url": "https://github.com/tariromasawi/zioncore-2nd-launch/actions/runs/49152747775",
-        "createdAt": "2026-12-13T19:22:11Z"
+        "url": "https://github.com/tariromasawi/zioncore-2nd-launch/actions/runs/50093734341",
+        "createdAt": "2026-12-17T15:51:38Z"
       },
       "release": null,
       "lastCommit": null,
-      "observedAt": "2026-12-17T13:50:16.428Z",
+      "observedAt": "2026-12-17T18:43:40.811Z",
       "private": false
     },
     {
@@ -943,7 +943,7 @@
       "forks": 0,
       "openIssues": 0,
       "pushedAt": "2026-12-17T12:42:46Z",
-      "commits7d": 12,
+      "commits7d": 11,
       "commits7dCapped": false,
       "status": "ok",
       "latestRun": {
@@ -960,7 +960,7 @@
         "date": "2026-12-17T12:42:44Z",
         "url": "https://github.com/tariromasawi/zioncore-aegis/commit/92a6e188b519cf73d80e25ec735e2c2692a05034"
       },
-      "observedAt": "2026-12-17T13:50:16.428Z",
+      "observedAt": "2026-12-17T18:43:40.811Z",
       "private": false
     },
     {
@@ -985,7 +985,7 @@
       },
       "release": null,
       "lastCommit": null,
-      "observedAt": "2026-12-17T13:50:16.428Z",
+      "observedAt": "2026-12-17T18:43:40.811Z",
       "private": false
     },
     {
@@ -1010,7 +1010,7 @@
       },
       "release": null,
       "lastCommit": null,
-      "observedAt": "2026-12-17T13:50:16.428Z",
+      "observedAt": "2026-12-17T18:43:40.811Z",
       "private": false
     },
     {
@@ -1022,25 +1022,25 @@
       "stars": 0,
       "forks": 0,
       "openIssues": 7,
-      "pushedAt": "2026-12-17T10:24:33Z",
-      "commits7d": 12,
+      "pushedAt": "2026-12-17T16:50:44Z",
+      "commits7d": 13,
       "commits7dCapped": false,
       "status": "ok",
       "latestRun": {
         "name": "pages build and deployment",
         "status": "completed",
         "conclusion": "success",
-        "url": "https://github.com/tariromasawi/zioncore-command-interface/actions/runs/50030985209",
-        "createdAt": "2026-12-17T10:24:35Z"
+        "url": "https://github.com/tariromasawi/zioncore-command-interface/actions/runs/50106079725",
+        "createdAt": "2026-12-17T16:50:45Z"
       },
       "release": null,
       "lastCommit": {
-        "sha": "24e049f",
-        "message": "Zioncore pulse 2026-12-17T10:24:32Z — production locked to Masawi",
-        "date": "2026-12-17T10:24:32Z",
-        "url": "https://github.com/tariromasawi/zioncore-command-interface/commit/24e049f45d230f4654656aad88c62b6b83b82353"
+        "sha": "20e51aa",
+        "message": "Zioncore pulse 2026-12-17T16:50:43Z — production locked to Masawi",
+        "date": "2026-12-17T16:50:43Z",
+        "url": "https://github.com/tariromasawi/zioncore-command-interface/commit/20e51aaa732e5232f88ed5aec48fddf11221daae"
       },
-      "observedAt": "2026-12-17T13:50:16.428Z",
+      "observedAt": "2026-12-17T18:43:40.811Z",
       "private": false
     },
     {
@@ -1065,7 +1065,7 @@
       },
       "release": null,
       "lastCommit": null,
-      "observedAt": "2026-12-17T13:50:16.428Z",
+      "observedAt": "2026-12-17T18:43:40.811Z",
       "private": false
     },
     {
@@ -1090,7 +1090,7 @@
       },
       "release": null,
       "lastCommit": null,
-      "observedAt": "2026-12-17T13:50:16.428Z",
+      "observedAt": "2026-12-17T18:43:40.811Z",
       "private": false
     },
     {
@@ -1115,7 +1115,7 @@
       },
       "release": null,
       "lastCommit": null,
-      "observedAt": "2026-12-17T13:50:16.428Z",
+      "observedAt": "2026-12-17T18:43:40.811Z",
       "private": false
     },
     {
@@ -1140,7 +1140,7 @@
       },
       "release": null,
       "lastCommit": null,
-      "observedAt": "2026-12-17T13:50:16.428Z",
+      "observedAt": "2026-12-17T18:43:40.811Z",
       "private": false
     },
     {
@@ -1165,7 +1165,7 @@
       },
       "release": null,
       "lastCommit": null,
-      "observedAt": "2026-12-17T13:50:16.428Z",
+      "observedAt": "2026-12-17T18:43:40.811Z",
       "private": false
     },
     {
@@ -1190,7 +1190,7 @@
       },
       "release": null,
       "lastCommit": null,
-      "observedAt": "2026-12-17T13:50:16.428Z",
+      "observedAt": "2026-12-17T18:43:40.811Z",
       "private": false
     },
     {
@@ -1215,7 +1215,7 @@
       },
       "release": null,
       "lastCommit": null,
-      "observedAt": "2026-12-17T13:50:16.428Z",
+      "observedAt": "2026-12-17T18:43:40.811Z",
       "private": false
     },
     {
@@ -1240,11 +1240,29 @@
       },
       "release": null,
       "lastCommit": null,
-      "observedAt": "2026-12-17T13:50:16.428Z",
+      "observedAt": "2026-12-17T18:43:40.811Z",
       "private": false
     }
   ],
   "events": [
+    {
+      "at": "2026-12-17T18:43:40.811Z",
+      "engine": "zioncore-command-interface",
+      "kind": "PUSH",
+      "msg": "20e51aa Zioncore pulse 2026-12-17T16:50:43Z — production locked to Masawi"
+    },
+    {
+      "at": "2026-12-17T18:43:40.811Z",
+      "engine": "masawi",
+      "kind": "PUSH",
+      "msg": "bce9177 Feed: optional private-repo readings with redaction; labels fixed in visualisations"
+    },
+    {
+      "at": "2026-12-17T18:43:40.811Z",
+      "engine": "osuh-99-command-center",
+      "kind": "PUSH",
+      "msg": "828c1cd OSUH-99 pulse 2026-12-17T16:48:16Z"
+    },
     {
       "at": "2026-12-17T13:50:16.428Z",
       "engine": "citadel-777-999-333-77-99-33",
