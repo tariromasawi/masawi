@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<meta name="referrer" content="no-referrer" />
+<title>7-9-3 Glyph Simulation</title>
+<style>
+  :root { --bg:#07140c; --fg:#e9f7dc; --muted:#9bb89a; --ring:#3d9a62; }
+  body { margin:0; background:var(--bg); color:var(--fg); font-family: ui-monospace, Menlo, Consolas, monospace; }
+  main { max-width:900px; margin:0 auto; padding:1.25rem; }
+  h1 { font-size:1.3rem; letter-spacing:.14em; margin:0 0 .5rem; }
+  p, small { color:var(--muted); font-size:.85rem; }
+  table { width:100%; border-collapse:collapse; margin-top:1rem; font-size:.85rem; }
+  th, td { border-bottom:1px solid rgba(61,154,98,.35); padding:.45rem .5rem; text-align:right; }
+  th:first-child, td:first-child { text-align:left; }
+  canvas { display:block; margin:1rem 0; border:1px solid var(--ring); background:#0b1d12; width:100%; max-width:400px; aspect-ratio:1; }
+</style>
+</head>
+<body>
+<main>
+  <h1>7-9-3 GLYPH SIMULATION</h1>
+  <p>Particles assemble a line and a ring on a 40 × 40 grid. Open-loop particles keep their first target. Feedback particles read a noisy view (10% of occupied cells missed) and reassign to unclaimed unfilled cells. Pure simulation; no hardware. 30 seeds per row.</p>
+  <canvas id="view" width="400" height="400" aria-label="Final particle layout"></canvas>
+  <table>
+    <thead><tr><th>Glyph · mode</th><th>Form rate</th><th>Mean best overlap</th><th>Mean steps to form</th><th>Reset rate</th></tr></thead>
+    <tbody id="rows"><tr><td colspan="5">Running…</td></tr></tbody>
+  </table>
+  <p><small>Overlap is the Jaccard index between occupied cells and the glyph. Form threshold 0.6, held for 10 steps, then reset.</small></p>
+</main>
+<script type="module" src="glyph-sim.js"></script>
+<script type="module" src="glyph.js"></script>
+</body>
+</html>
