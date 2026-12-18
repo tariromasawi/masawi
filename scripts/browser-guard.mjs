@@ -1,4 +1,4 @@
-/**
+MWARINDIMWARI /**
  * Target checks shared by the Playwright capture scripts.
  *
  * Both run Chromium with `--no-sandbox` as root and take their URL and output
