@@ -4,15 +4,13 @@ import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { dirname } from "node:path";
 
 const OWNER = process.env.FEED_OWNER ?? "tariromasawi";
-const TOKEN = process.env.FEED_TOKEN || process.env.GITHUB_TOKEN || "";
+const TOKEN = process.env.GITHUB_TOKEN ?? "";
 const PREV_PATH = process.env.PREV_FEED ?? "";
 const OUT_PATH = process.env.OUT_FEED ?? "feed.json";
 const API = "https://api.github.com";
 const MAX_EVENTS = 300;
 const CONCURRENCY = 5;
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
-// FEED_TOKEN is a user token that can see private repos. Without it, only public repos are read.
-const HAS_USER_TOKEN = Boolean(process.env.FEED_TOKEN);
 
 async function gh(path, { allow404 = false } = {}) {
   const res = await fetch(API + path, {
@@ -28,17 +26,15 @@ async function gh(path, { allow404 = false } = {}) {
   return res.json();
 }
 
-async function listRepos() {
+// Public repositories only. Private repositories need a credential with access to them, which this feed does not use.
+async function listPublicRepos() {
   const repos = [];
-  const path = HAS_USER_TOKEN
-    ? "/user/repos?visibility=all&affiliation=owner&per_page=100&sort=pushed"
-    : `/users/${OWNER}/repos?per_page=100&type=owner&sort=pushed`;
   for (let page = 1; ; page++) {
-    const batch = await gh(`${path}&page=${page}`);
-    repos.push(...batch.filter((r) => r.owner?.login === OWNER));
+    const batch = await gh(`/users/${OWNER}/repos?per_page=100&type=owner&sort=pushed&page=${page}`);
+    repos.push(...batch);
     if (batch.length < 100) break;
   }
-  return repos;
+  return repos.filter((r) => !r.private);
 }
 
 async function readPrevious() {
@@ -130,33 +126,20 @@ const since = new Date(Date.now() - WEEK_MS).toISOString();
 const prev = await readPrevious();
 const prevById = new Map((prev?.engines ?? []).map((e) => [e.name, e]));
 
-const repos = await listRepos();
-if (repos.length === 0) throw new Error("No repositories returned; keeping previous feed");
-
-// Private repos: keep names and metrics, drop descriptions, commit messages and run names.
-function redactPrivate(repo, e) {
-  e.private = Boolean(repo.private);
-  if (!e.private) return e;
-  return {
-    ...e,
-    description: "",
-    lastCommit: e.lastCommit && { sha: e.lastCommit.sha, message: "(private)", date: e.lastCommit.date, url: null },
-    latestRun: e.latestRun && { ...e.latestRun, name: "(private)", url: null },
-    url: null,
-  };
-}
+const repos = await listPublicRepos();
+if (repos.length === 0) throw new Error("No public repositories returned; keeping previous feed");
 
 const errors = [];
 const newEvents = [];
 const engines = await mapInChunks(repos, CONCURRENCY, async (r) => {
   try {
-    const next = redactPrivate(r, await snapshot(r, since, observedAt));
+    const next = await snapshot(r, since, observedAt);
     newEvents.push(...diffEvents(prevById.get(r.name), next));
     return next;
   } catch (err) {
     // Never reuse previous numbers for a failed read: report the engine as unreadable instead.
     errors.push({ engine: r.name, message: err.message });
-    return redactPrivate(r, {
+    return {
       name: r.name,
       url: r.html_url,
       description: r.description ?? "",
@@ -173,7 +156,7 @@ const engines = await mapInChunks(repos, CONCURRENCY, async (r) => {
       release: null,
       lastCommit: null,
       observedAt,
-    });
+    };
   }
 });
 
@@ -187,7 +170,7 @@ const feed = {
   owner: OWNER,
   generatedAt: observedAt,
   refreshMinutes: 10,
-  includesPrivate: HAS_USER_TOKEN,
+  scope: "public repositories of the owner; private repositories are not read",
   summary: {
     engines: live.length,
     ok: count("ok"),
